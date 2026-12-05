@@ -117,7 +117,7 @@ export const Portfolio = () => {
 						<a href="#work" className="btn btn-primary">
 							{t("hero.cta_work")}
 						</a>
-						<a href="#contact" className="btn">
+						<a href="#contact" className="hero-link">
 							{t("hero.cta_contact")}
 						</a>
 					</div>
@@ -170,7 +170,7 @@ export const Portfolio = () => {
 					<div id="automations" data-testid="automations">
 						<h3>{t("growth.automation_title")}</h3>
 						<p className="section-intro">{t("growth.automation_intro")}</p>
-						<div className="grid">
+						<div className="grid automation-grid">
 							{automations.map((item) => (
 								<div key={item.key} className="card">
 									<div className="card-category">
