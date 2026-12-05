@@ -16,11 +16,9 @@ test.describe("Content Accuracy and Visibility Fixes", () => {
 		).not.toBeVisible();
 	});
 
-	test("should restore original hero description", async ({ page }) => {
-		// The description should match the original text
-		const originalText =
-			/Expert in the intersection of UX and Quality Assurance/i;
-		await expect(page.getByText(originalText)).toBeVisible();
+	test("should show the Growth Engineer hero description", async ({ page }) => {
+		const heroText = /Software, paid media, and automation/i;
+		await expect(page.getByText(heroText)).toBeVisible();
 	});
 
 	test("hero description should be visible in dark mode", async ({ page }) => {

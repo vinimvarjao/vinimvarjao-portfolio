@@ -1,0 +1,21 @@
+# Vinícius Varjão
+
+> Vinícius Varjão is a Growth Engineer: he builds software, paid media operations, and automation for companies ready to grow with more clarity, efficiency, and control. This site is his portfolio and contact hub, available in Portuguese (pt-BR) and English.
+
+## Pages
+
+- [Portfolio, English](https://vinimvarjao.forjacorp.com/en): selected projects, experience, and education.
+- [Portfólio, português](https://vinimvarjao.forjacorp.com/pt): the same content in Brazilian Portuguese.
+- [Contact hub, English](https://vinimvarjao.forjacorp.com/en/bio): services and the fastest way to start a conversation.
+- [Hub de contato, português](https://vinimvarjao.forjacorp.com/pt/bio): the same page in Brazilian Portuguese.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/vinimvarjao/)
+- [GitHub](https://github.com/pwdbymoral)
+- [Instagram](https://www.instagram.com/vinimvarjao/)
+- [X](https://x.com/vinimvarjao)
+
+## About this site
+
+- [Source code](https://github.com/pwdbymoral/vinimvarjao-portfolio): React 19, TypeScript, Vite, TanStack Router, i18next, built test-first with Playwright and Vitest. MIT license.

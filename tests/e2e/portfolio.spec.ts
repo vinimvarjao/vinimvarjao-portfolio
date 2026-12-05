@@ -7,10 +7,10 @@ test.describe("Portfolio Core Functionality", () => {
 
 	test("hero section elements are visible", async ({ portfolioPage }) => {
 		await expect(portfolioPage.heroTitle).toBeVisible();
-		await expect(portfolioPage.heroTitle).toContainText(/Product/i);
+		await expect(portfolioPage.heroTitle).toContainText(/Growth/i);
 		await expect(portfolioPage.heroTitle).toContainText(/Engineer/i);
 		await expect(
-			portfolioPage.page.getByText(/UX and Quality Assurance/i),
+			portfolioPage.page.getByText(/paid media, and automation/i),
 		).toBeVisible();
 		await expect(portfolioPage.viewProjectsBtn).toBeVisible();
 	});

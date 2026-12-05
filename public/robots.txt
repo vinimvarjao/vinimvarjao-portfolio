@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vinimvarjao.com/sitemap.xml
+Sitemap: https://vinimvarjao.forjacorp.com/sitemap.xml

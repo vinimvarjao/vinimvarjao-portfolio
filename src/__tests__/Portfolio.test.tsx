@@ -18,7 +18,7 @@ vi.mock("@tanstack/react-router", () => ({
 describe("Portfolio Component", () => {
 	it("renders the hero title", () => {
 		render(<Portfolio />);
-		const elements = screen.getAllByText(/Product Engineer/i);
+		const elements = screen.getAllByText(/Growth Engineer/i);
 		expect(elements.length).toBeGreaterThanOrEqual(1);
 		expect(elements[0]).toBeInTheDocument();
 	});

@@ -14,10 +14,14 @@
 		"main_nav_label": "Navegação Principal",
 		"toggle_menu_label": "Alternar Menu de Navegação"
 	},
+	"seo": {
+		"title": "Vinícius Varjão | Growth Engineer: software, tráfego pago e automação",
+		"description": "Vinícius Varjão é Growth Engineer: constrói software, operações de tráfego pago e automações para empresas que querem crescer com mais clareza, eficiência e controle."
+	},
 	"hero": {
-		"title_1": "Engenheiro de",
-		"title_2": "Produto.",
-		"description": "Resolvo problemas reais através de excelência técnica e estratégia de negócio. Especialista na intersecção entre UX e Quality Assurance.",
+		"title_1": "Growth",
+		"title_2": "Engineer.",
+		"description": "Software, tráfego pago e automações para empresas que buscam crescer com mais clareza, eficiência e controle.",
 		"cta_work": "Projetos Selecionados ↓",
 		"cta_contact": "Entrar em contato"
 	},

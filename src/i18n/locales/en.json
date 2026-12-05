@@ -14,10 +14,14 @@
 		"main_nav_label": "Main Navigation",
 		"toggle_menu_label": "Toggle Navigation Menu"
 	},
+	"seo": {
+		"title": "Vinícius Varjão | Growth Engineer: Software, Paid Media and Automation",
+		"description": "Vinícius Varjão is a Growth Engineer who builds software, paid media operations, and automation for companies ready to grow with more clarity, efficiency, and control."
+	},
 	"hero": {
-		"title_1": "Product",
+		"title_1": "Growth",
 		"title_2": "Engineer.",
-		"description": "I solve real problems through technical excellence and business strategy. Expert in the intersection of UX and Quality Assurance.",
+		"description": "Software, paid media, and automation for companies ready to grow with more clarity, efficiency, and control.",
 		"cta_work": "Selected Work ↓",
 		"cta_contact": "Get in touch"
 	},

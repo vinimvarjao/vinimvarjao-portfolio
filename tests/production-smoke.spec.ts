@@ -10,7 +10,10 @@ test.describe("Production Smoke Test", () => {
 		await expect(brandName).toBeVisible();
 
 		// Check for the hero heading
-		const heroHeading = page.getByRole("heading", { name: /Product/i });
+		const heroHeading = page.getByRole("heading", {
+			level: 1,
+			name: /Growth Engineer/i,
+		});
 		await expect(heroHeading).toBeVisible();
 
 		// Check if the page title is correct (SEO requirement)
