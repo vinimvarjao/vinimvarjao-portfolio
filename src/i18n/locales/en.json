@@ -15,8 +15,8 @@
 		"toggle_menu_label": "Toggle Navigation Menu"
 	},
 	"seo": {
-		"title": "Vinícius Varjão | Growth Engineer: Software, Paid Media and Automation",
-		"description": "Vinícius Varjão is a Growth Engineer who builds software, paid media operations, and automation for companies ready to grow with more clarity, efficiency, and control."
+		"title": "Vinícius Varjão, Growth Engineer: Software and Paid Media",
+		"description": "Growth Engineer building software, paid media operations, and automation for companies that want to grow with clarity, efficiency, and control."
 	},
 	"hero": {
 		"title_1": "Growth",
@@ -26,36 +26,39 @@
 		"cta_contact": "Get in touch"
 	},
 	"stickers": {
-		"infra": "INFRA DRIVEN",
-		"product": "PRODUCT DRIVEN",
-		"ux": "UX STRATEGY",
-		"business": "BUSINESS ALIGNED"
+		"paid": "PAID MEDIA + CODE",
+		"automation": "AUTOMATION WITH n8n",
+		"tdd": "TEST-DRIVEN (TDD)",
+		"roas": "MEASURED IN ROAS"
 	},
 	"work": {
 		"title": "Selected Works",
 		"view_source": "View Source",
 		"live_demo": "Live Demo",
 		"github_sr": ": {{title}} code on GitHub (opens in a new tab)",
-		"demo_sr": ": {{title}} (opens in a new tab)"
+		"demo_sr": ": {{title}} (opens in a new tab)",
+		"code_title": "Code projects",
+		"private_repo": "Private repository",
+		"view_case": "View case study",
+		"case_sr": ": case study of {{title}}"
 	},
 	"resume": {
 		"title": "Career & Education",
-		"subtitle": "A journey of continuous learning and technical leadership.",
+		"subtitle": "From a cloud engineering internship to leading a traffic team and building the software behind it.",
 		"experience_title": "Professional Experience",
 		"education_title": "Education & Growth"
 	},
 	"about": {
 		"title": "The Approach",
-		"content": "I build software that doesn't just work—it scales and solves. By connecting code to strategy and UX, I ensure every line delivers real business value."
+		"content": "I connect paid media, software, and automation. I run the campaigns, then build the integrations and workflows that make the results measurable and repeatable."
 	},
 	"contact": {
 		"title": "Connect",
-		"github": "GitHub Profile",
-		"linkedin": "LinkedIn",
+		"whatsapp_message": "Hi, Vinícius! I found you through your portfolio and I'd like to talk about a project.",
 		"sr_tab": "(opens in a new tab)"
 	},
 	"footer": {
-		"copy": "© 2026 Developed with Product Engineering mindset"
+		"copy": "© 2026 Vinícius Varjão · Growth Engineer · Built test-first with React and TypeScript"
 	},
 	"projects": {
 		"dindinho": {
@@ -66,13 +69,9 @@
 			"title": "CheckFacil",
 			"description": "Event management PWA with real-time check-in/out and a scalable monorepo architecture for event staff."
 		},
-		"lojinho": {
-			"title": "Lojinho do Tatu",
-			"description": "Full-stack e-commerce platform focused on server-side rendering, modern UI patterns, and Storybook documentation."
-		},
-		"portfolio": {
-			"title": "vinimvarjao-portfolio",
-			"description": "Premium developer portfolio built with a focus on TDD, extreme code quality, and automated testing pipelines."
+		"central": {
+			"title": "Central Cria 6D",
+			"description": "Internal platform for a paid media agency: client operations, content production, and campaign analysis in one place. Co-built with a partner."
 		}
 	},
 	"education": {
@@ -86,11 +85,11 @@
 		},
 		"ufcg": {
 			"period": "2019 — 2022",
-			"narrative": "Academic Foundation",
+			"narrative": "Computer Science studies",
 			"institution": "Federal University of Campina Grande (UFCG)",
 			"degree": "Computer Science",
-			"status": "Academic Foundation",
-			"description": "Deep-dived into architectural design, matured collaborative engineering, and optimized code efficiency within the Computer Science program."
+			"status": "Not completed",
+			"description": "Studied architectural design, collaborative engineering, and code efficiency in the Computer Science program, which I did not complete."
 		}
 	},
 	"experience": {
@@ -114,6 +113,168 @@
 			"company": "Uol Compass",
 			"role": "Cloud Engineering Intern",
 			"description": "Reinforced and applied knowledge in data analysis, Python, AWS Lambda, cloud computing, and agile software development inside a Scrum-based enterprise engineering team."
+		}
+	},
+	"growth": {
+		"results_title": "Campaign results",
+		"results_intro": "Real numbers from paid media accounts I ran. Clients are anonymized.",
+		"results": {
+			"roas": {
+				"value": "23.41x",
+				"label": "ROAS, paid traffic + Instagram",
+				"context": "Enrollment-based business, Nov 2026: R$ 30,372 in sales on R$ 1,297 of Meta spend. Paid traffic alone: 19.76x."
+			},
+			"followers": {
+				"value": "R$ 0.44",
+				"label": "cost per new follower",
+				"context": "Instagram profile, Oct 31 – Nov 29, 2026: 547 new followers on R$ 241.69 spent on a profile-visit campaign. Out of every 100 visits, 42 became followers, up from 30 the month before."
+			},
+			"estimate": {
+				"value": "26.6x",
+				"label": "estimated return on ad spend",
+				"context": "Internet provider, Nov 19 – Dec 2, 2026: 5 paid-traffic sales on R$ 1,052 of Meta spend. Estimated revenue of R$ 27,965 over the customer lifetime, R$ 4,539 of it in the first 12 months."
+			}
+		},
+		"automation_title": "Automations I built (n8n)",
+		"automation_intro": "Workflows built for client accounts. Client data stays private, so each one is described by what it does.",
+		"automation_category": "Automation / n8n",
+		"automations": {
+			"leads": {
+				"title": "Lead Ads to WhatsApp and spreadsheet",
+				"description": "One workflow takes the leads from every client's Meta Lead Ads forms, notifies on WhatsApp, and logs each lead in a spreadsheet."
+			},
+			"capi": {
+				"title": "CRM to Meta Conversions API",
+				"description": "Sends CRM sales back to Meta as conversion events, with SHA-256-hashed customer data, a match cache, and an audit log, so campaigns can optimize for real sales."
+			},
+			"alerts": {
+				"title": "Daily traffic alerts on WhatsApp",
+				"description": "Every morning it reads each client's active Meta campaigns, checks 3-day, 7-day, yesterday, and lifetime numbers against rules, and sends the alert on WhatsApp. A companion flow warns when an ad account needs a top-up."
+			},
+			"ads": {
+				"title": "Webhook to Meta Ads",
+				"description": "Creates ads and creatives in Meta Ads from a webhook call, with a staging copy for safe testing."
+			},
+			"monitor": {
+				"title": "Self-monitoring and error alerts",
+				"description": "Checks the WhatsApp (Evolution API) instances every 5 minutes and sends an error alert by e-mail and WhatsApp when a workflow fails."
+			}
+		}
+	},
+	"central": {
+		"seo": {
+			"title": "Central Cria 6D: case study | Vinícius Varjão",
+			"description": "Case study of Central Cria 6D, an internal platform for a paid media agency (React, TypeScript, Supabase). Private repository."
+		},
+		"back": "Back to projects",
+		"eyebrow": "Case study",
+		"title": "Central Cria 6D",
+		"lead": "The platform a paid media agency uses to run clients, produce content, and read campaigns in one place. I build it with a partner, with the agency's approval.",
+		"facts_label": "Project summary",
+		"facts": {
+			"role": {
+				"label": "My role",
+				"value": "Co-development: front-end, database, integrations, and tests"
+			},
+			"period": {
+				"label": "Since",
+				"value": "August 2025"
+			},
+			"status": {
+				"label": "Status",
+				"value": "In production"
+			},
+			"repo": {
+				"label": "Code",
+				"value": "Private repository"
+			},
+			"stack": {
+				"label": "Stack",
+				"value": "React, TypeScript, Vite, Tailwind, shadcn/ui, Supabase"
+			}
+		},
+		"what": {
+			"title": "What it does",
+			"items": {
+				"hub": {
+					"title": "Operations hub",
+					"body": "A home that gathers the agency's day: clients, pending work, and shortcuts for each routine."
+				},
+				"flow": {
+					"title": "Single Document and production flow",
+					"body": "Each piece of content goes through 8 stages, from brief to delivery, with owners and status visible in one editor."
+				},
+				"meta": {
+					"title": "Meta Ads in sync",
+					"body": "Account verification, insights sync, and historical backfill in windows, run by server-side functions."
+				},
+				"analyst": {
+					"title": "Assisted analysis",
+					"body": "An API for the traffic analyst and an AI chat, both without free SQL access: only what was exposed on purpose."
+				}
+			}
+		},
+		"arch": {
+			"title": "Architecture",
+			"intro": "The front-end talks to Supabase, which stores the data and runs the server logic. Integrations and agents go through the same doors.",
+			"aria": "Architecture diagram, described in the list below.",
+			"nodes": {
+				"ui": {
+					"title": "Interface",
+					"body": "React, TypeScript, Vite, Tailwind, and shadcn/ui. Operations screens and the Single Document editor."
+				},
+				"supabase": {
+					"title": "Supabase",
+					"body": "Postgres with over 180 versioned migrations, authentication, and 12 edge functions for server logic."
+				},
+				"meta": {
+					"title": "Meta Ads",
+					"body": "Ad accounts, insights, and history, synced by scheduled functions and backfill windows."
+				},
+				"agents": {
+					"title": "Agents and the analyst API",
+					"body": "They read data with the user's own token, never the service key, and without free SQL."
+				}
+			}
+		},
+		"eng": {
+			"title": "How it is built",
+			"items": {
+				"tests": {
+					"title": "Three layers of tests",
+					"body": "Over 90 front-end test files, end-to-end tests, and SQL tests for the database."
+				},
+				"envs": {
+					"title": "Three environments",
+					"body": "Local Docker with synthetic data, staging, and production. The screenshots below come from the local one."
+				},
+				"docs": {
+					"title": "Docs as the source of truth",
+					"body": "A docs folder and an AGENTS.md with the engineering rules, followed the same way by people and agents."
+				},
+				"security": {
+					"title": "Secure by default",
+					"body": "Admin access uses the operator's own JWT, and the analyst API has no free SQL."
+				}
+			}
+		},
+		"shots": {
+			"title": "Screens",
+			"note": "Captured from the local environment, with synthetic data. No client data appears here.",
+			"hub": {
+				"alt": "Central Cria 6D home with operations shortcuts, on test data",
+				"caption": "The operations hub"
+			},
+			"flow": {
+				"alt": "Single Document editor with the 8-stage production flow, on test data",
+				"caption": "Single Document and the 8-stage production flow"
+			}
+		},
+		"cta": {
+			"title": "Want to see inside?",
+			"body": "The code is private, but I walk people through the platform and the code in a short call.",
+			"button": "Request a walkthrough",
+			"message": "Hi Vinícius! I saw the Central Cria 6D case study and would like a walkthrough."
 		}
 	}
 }

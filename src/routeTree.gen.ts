@@ -13,6 +13,7 @@ import { Route as BioRouteImport } from './routes/bio'
 import { Route as LangRouteImport } from './routes/$lang'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangBioRouteImport } from './routes/$lang.bio'
+import { Route as LangProjectsCentralCria6dRouteImport } from './routes/$lang.projects.central-cria-6d'
 
 const BioRoute = BioRouteImport.update({
   id: '/bio',
@@ -34,18 +35,26 @@ const LangBioRoute = LangBioRouteImport.update({
   path: '/bio',
   getParentRoute: () => LangRoute,
 } as any)
+const LangProjectsCentralCria6dRoute =
+  LangProjectsCentralCria6dRouteImport.update({
+    id: '/projects/central-cria-6d',
+    path: '/projects/central-cria-6d',
+    getParentRoute: () => LangRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +62,25 @@ export interface FileRoutesById {
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$lang' | '/bio' | '/$lang/bio'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/bio'
+    | '/$lang/bio'
+    | '/$lang/projects/central-cria-6d'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$lang' | '/bio' | '/$lang/bio'
-  id: '__root__' | '/' | '/$lang' | '/bio' | '/$lang/bio'
+  to: '/' | '/$lang' | '/bio' | '/$lang/bio' | '/$lang/projects/central-cria-6d'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/bio'
+    | '/$lang/bio'
+    | '/$lang/projects/central-cria-6d'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -98,15 +119,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangBioRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/projects/central-cria-6d': {
+      id: '/$lang/projects/central-cria-6d'
+      path: '/projects/central-cria-6d'
+      fullPath: '/$lang/projects/central-cria-6d'
+      preLoaderRoute: typeof LangProjectsCentralCria6dRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
 interface LangRouteChildren {
   LangBioRoute: typeof LangBioRoute
+  LangProjectsCentralCria6dRoute: typeof LangProjectsCentralCria6dRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
   LangBioRoute: LangBioRoute,
+  LangProjectsCentralCria6dRoute: LangProjectsCentralCria6dRoute,
 }
 
 const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)

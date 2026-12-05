@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { contactLinks, isExternal } from "../contacts";
 
 interface FooterProps {
 	handleNavClick: (card: "exp" | "edu") => void;
+	/** Prefix for in-page anchors; set on pages other than the portfolio home. */
+	homePath?: string;
 }
 
-export const Footer = ({ handleNavClick }: FooterProps) => {
+export const Footer = ({ handleNavClick, homePath = "" }: FooterProps) => {
 	const { t } = useTranslation();
 
 	return (
@@ -14,7 +16,7 @@ export const Footer = ({ handleNavClick }: FooterProps) => {
 				<nav className="footer-nav" aria-label="Footer Navigation">
 					<ul className="nav-links">
 						<li>
-							<a href="#work" className="nav-link">
+							<a href={`${homePath}#work`} className="nav-link">
 								{t("nav.work")}
 							</a>
 						</li>
@@ -37,28 +39,37 @@ export const Footer = ({ handleNavClick }: FooterProps) => {
 							</button>
 						</li>
 						<li>
-							<a href="#about" className="nav-link">
+							<a href={`${homePath}#about`} className="nav-link">
 								{t("nav.about")}
 							</a>
 						</li>
 						<li>
-							<a href="#contact" className="nav-link">
+							<a href={`${homePath}#contact`} className="nav-link">
 								{t("nav.contact")}
 							</a>
 						</li>
 					</ul>
 				</nav>
 				<div className="footer-socials">
-					<a href="https://github.com/pwdbymoral" className="nav-link">
-						<GitHubIcon />
-						GitHub
-						<span className="sr-only"> {t("contact.sr_tab")}</span>
-					</a>
-					<a href="https://linkedin.com/in/vinimvarjao" className="nav-link">
-						<LinkedInIcon />
-						LinkedIn
-						<span className="sr-only"> {t("contact.sr_tab")}</span>
-					</a>
+					{contactLinks(t("contact.whatsapp_message")).map(
+						({ label, href, icon: Icon }) => (
+							<a
+								key={label}
+								href={href}
+								className="nav-link"
+								{...(isExternal(href) && {
+									target: "_blank",
+									rel: "noopener noreferrer",
+								})}
+							>
+								<Icon aria-hidden="true" title={label} />
+								{label}
+								{isExternal(href) && (
+									<span className="sr-only"> {t("contact.sr_tab")}</span>
+								)}
+							</a>
+						),
+					)}
 				</div>
 				<p style={{ fontWeight: 800, textTransform: "uppercase" }}>
 					{t("footer.copy")}

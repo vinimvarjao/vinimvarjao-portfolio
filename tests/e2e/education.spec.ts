@@ -18,9 +18,8 @@ test.describe("Portfolio Education Section", () => {
 		// Expect UFCG entry (Federal University of Campina Grande)
 		const ufcg = eduSection.getByText(/Federal University of Campina Grande/i);
 		await expect(ufcg).toBeVisible();
-		await expect(
-			eduSection.getByText(/Academic Foundation/i).first(),
-		).toBeVisible();
+		await expect(eduSection.getByText(/Not completed/i)).toBeVisible();
+		await expect(eduSection.getByText(/Graduated/i)).toBeVisible();
 
 		// Expect UNINASSAU entry
 		const uninassau = eduSection.getByText(/UNINASSAU/i);
@@ -40,7 +39,7 @@ test.describe("Portfolio Education Section", () => {
 
 		// Narrative check
 		await expect(eduSection).toContainText("Application Delivery & Leadership");
-		await expect(eduSection).toContainText("Academic Foundation");
+		await expect(eduSection).not.toContainText("Academic Foundation");
 	});
 
 	test("navigation link for education works", async ({ portfolioPage }) => {

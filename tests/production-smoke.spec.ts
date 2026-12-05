@@ -6,7 +6,7 @@ test.describe("Production Smoke Test", () => {
 		await page.goto("/");
 
 		// Check for the brand name (it's in a div, not a heading)
-		const brandName = page.getByText("VINÍCIUS VARJÃO");
+		const brandName = page.getByText("VINÍCIUS VARJÃO", { exact: true });
 		await expect(brandName).toBeVisible();
 
 		// Check for the hero heading

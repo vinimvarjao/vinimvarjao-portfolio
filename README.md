@@ -22,7 +22,7 @@
 
 ## Who is Vinícius Varjão?
 
-Vinícius Varjão is a Growth Engineer based in Brazil. He builds software, paid media operations, and automation that help companies grow with more clarity, efficiency, and control. He works at the intersection of engineering and acquisition: PWAs, APIs, CRM integrations, reporting, and campaign operations. He studied Systems Analysis and Development at UNINASSAU and Computer Science at UFCG. This site is his portfolio and contact hub.
+Vinícius Varjão is a Growth Engineer based in Brazil. He builds software, paid media operations, and automation that help companies grow with more clarity, efficiency, and control. He works at the intersection of engineering and acquisition: PWAs, APIs, CRM integrations, reporting, and campaign operations. He graduated in Systems Analysis and Development at UNINASSAU and studied Computer Science at UFCG (not completed). This site is his portfolio and contact hub.
 
 ## What is this repository?
 
@@ -55,6 +55,7 @@ It is the source code of that website: a high-impact **Neo-Brutalist** portfolio
 | `/:lang` | Full professional portfolio (`pt` or `en`) |
 | `/bio` | Redirects to the localized contact hub |
 | `/:lang/bio` | Mobile-first contact hub (`pt` or `en`) |
+| `/:lang/projects/central-cria-6d` | Case study of a private project: screenshots on synthetic data, architecture, walkthrough on request |
 
 ### Bio Contact Hub
 
@@ -71,13 +72,15 @@ The `/bio` surface is designed for Instagram and other social profiles where a f
 
 ## 🔎 SEO & Answer-Engine Optimization
 
-The site is a client-rendered SPA, so search and answer engines get their signals from static files and metadata that do not depend on running JavaScript:
+The site is a client-rendered SPA with a static HTML file generated for each route, so search and answer engines get their signals without running JavaScript:
 
-- **Entity first**: `index.html` carries a schema.org `@graph` with a `WebSite` and a `Person` (name, job title, `sameAs` profiles, education). It deliberately omits email, phone, and employer.
-- **Canonical + hreflang**: [`src/seo.ts`](src/seo.ts) holds the canonical host; the language route sets a per-page `<link rel="canonical">`, title, and description, and [`public/sitemap.xml`](public/sitemap.xml) lists every route with `pt-BR`/`en` alternates.
-- **`<noscript>` fallback**: a plain-HTML summary with links for crawlers that do not run JavaScript.
+- **Prerendered routes**: the SPA stays, but `npm run build` also runs [`scripts/prerender.ts`](scripts/prerender.ts), which writes one static HTML file per route (`dist/pt.html`, `dist/en/bio.html`, ...). Each file has its own title, description, canonical, `hreflang` alternates, Open Graph/Twitter tags, JSON-LD, and a `<noscript>` summary of the page in its language, so crawlers that do not run JavaScript read the right page. The text comes from the same locale files as the app, so it cannot drift. This is not full server-side rendering: visitors with JavaScript still get the client-rendered page.
+- **Entity first**: `index.html` carries a schema.org `@graph` with a `WebSite` and a `Person` (name, job title, `sameAs` profiles, education); the case study adds an `Article` and a `BreadcrumbList`. It deliberately omits email, phone, and employer.
+- **One head per page**: [`src/seo.ts`](src/seo.ts) holds the canonical host and each page's title and description; [`src/head.ts`](src/head.ts) applies them in the browser, and the build writes the same values into the static files. [`public/sitemap.xml`](public/sitemap.xml) lists every route with `pt-BR`/`en` alternates.
+- **nginx**: unknown addresses return a real 404 (with `noindex`), trailing slashes redirect to the canonical URL, and text assets are gzipped.
+- **Social preview**: [`public/og-card.png`](public/og-card.png), 1200x630, with `summary_large_image`.
 - **[`llms.txt`](public/llms.txt)** and [`robots.txt`](public/robots.txt): a concise, machine-readable description of the person and the pages. `llms.txt` is an emerging convention, not a guarantee that any engine reads it.
-- **Tests**: [`src/__tests__/seo.test.ts`](src/__tests__/seo.test.ts) and [`tests/e2e/seo.spec.ts`](tests/e2e/seo.spec.ts) keep the structured data, visible hero text, sitemap, and canonical URLs in sync.
+- **Tests**: [`src/__tests__/seo.test.ts`](src/__tests__/seo.test.ts), [`scripts/render-page.test.ts`](scripts/render-page.test.ts) and [`tests/e2e/seo.spec.ts`](tests/e2e/seo.spec.ts) keep the structured data, static pages, sitemap, and canonical URLs in sync.
 
 If the production domain changes, update `SITE_URL` in `src/seo.ts` and the static copies in `index.html`, `public/sitemap.xml`, `public/robots.txt`, and `public/llms.txt`.
 
@@ -87,7 +90,7 @@ If the production domain changes, update `SITE_URL` in `src/seo.ts` and the stat
 
 ### Prerequisites
 
-- **Node.js 20.19+ or 22.12+** (the range required by Vite 8; the Docker image uses Node 20)
+- **Node.js 22.18+ or 24** (Vite 8 needs 20.19+/22.12+; the build step `scripts/prerender.ts` runs TypeScript natively, available from 22.18; the Docker image uses Node 24)
 - Git
 
 ### Installation
@@ -114,6 +117,7 @@ http://localhost:5173/pt
 http://localhost:5173/en
 http://localhost:5173/pt/bio
 http://localhost:5173/en/bio
+http://localhost:5173/en/projects/central-cria-6d
 ```
 
 ### Scripts
@@ -121,7 +125,7 @@ http://localhost:5173/en/bio
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the Vite dev server |
-| `npm run build` | Type-checks (`tsc -b`) and builds for production |
+| `npm run build` | Type-checks (`tsc -b`), builds for production, and prerenders each route |
 | `npm run preview` | Serves the production build locally |
 | `npm run lint` | Runs Biome checks |
 | `npm run lint:fix` | Runs Biome checks and applies fixes |
@@ -153,8 +157,8 @@ http://localhost:5173/en/bio
 │   ├── __tests__/       # Vitest unit/component tests
 │   └── test/            # Vitest setup
 ├── tests/               # Playwright: e2e specs, page objects, fixtures, helpers
-├── public/              # Static assets (bio-assets, flags, manifest, robots.txt, sitemap.xml, llms.txt)
-├── scripts/setup.mjs    # Cross-platform one-time setup
+├── public/              # Static assets (bio-assets, case-assets, flags, manifest, robots.txt, sitemap.xml, llms.txt)
+├── scripts/             # setup.mjs (one-time setup) and the build-time prerender
 ├── .agents/             # Rules (CLAUDE.md) and workflows for AI agents
 ├── .playwright-wizard-mcp/  # Persistent UI knowledge for automation
 ├── Dockerfile · nginx.conf · docker-compose.yaml
@@ -214,6 +218,6 @@ docker run -p 8080:80 portfolio
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE), except `public/bio-assets/` (ForjaCorp logos and symbols, the author's photo), which is all rights reserved; its fonts keep their own licenses.
+Released under the [MIT License](LICENSE). [NOTICE](NOTICE) lists the files it does not cover: `public/bio-assets/` (ForjaCorp logos and symbols, the author's photo) is all rights reserved, and its fonts keep their own licenses.
 
 Built with ❤️ by **Vinícius Varjão** in 2026.

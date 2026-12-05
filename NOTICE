@@ -1,0 +1,11 @@
+Third-party and reserved material
+
+The code in this repository is released under the MIT License (see LICENSE).
+These files are not covered by it:
+
+- public/bio-assets/ (ForjaCorp logos and symbols, and the author's photo):
+  all rights reserved. They are published only so the site renders.
+- public/bio-assets/fonts/: each font keeps its own license.
+- public/og-card.png: contains the author's photo, all rights reserved.
+- public/case-assets/: screenshots of the Central Cria 6D platform on synthetic
+  data, all rights reserved.

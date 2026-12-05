@@ -15,8 +15,8 @@
 		"toggle_menu_label": "Alternar Menu de Navegação"
 	},
 	"seo": {
-		"title": "Vinícius Varjão | Growth Engineer: software, tráfego pago e automação",
-		"description": "Vinícius Varjão é Growth Engineer: constrói software, operações de tráfego pago e automações para empresas que querem crescer com mais clareza, eficiência e controle."
+		"title": "Vinícius Varjão, Growth Engineer: software e tráfego pago",
+		"description": "Growth Engineer que constrói software, operações de tráfego pago e automações para empresas que querem crescer com clareza, eficiência e controle."
 	},
 	"hero": {
 		"title_1": "Growth",
@@ -26,36 +26,39 @@
 		"cta_contact": "Entrar em contato"
 	},
 	"stickers": {
-		"infra": "FOCO EM INFRA",
-		"product": "FOCO EM PRODUTO",
-		"ux": "ESTRATÉGIA UX",
-		"business": "ALINHADO AO NEGÓCIO"
+		"paid": "TRÁFEGO + CÓDIGO",
+		"automation": "AUTOMAÇÃO COM n8n",
+		"tdd": "TESTES PRIMEIRO (TDD)",
+		"roas": "MEDIDO EM ROAS"
 	},
 	"work": {
 		"title": "Projetos Selecionados",
 		"view_source": "Ver Código",
 		"live_demo": "Demo ao Vivo",
 		"github_sr": ": código de {{title}} no GitHub (abre em nova aba)",
-		"demo_sr": ": {{title}} (abre em nova aba)"
+		"demo_sr": ": {{title}} (abre em nova aba)",
+		"code_title": "Projetos de código",
+		"private_repo": "Repositório privado",
+		"view_case": "Ver o case",
+		"case_sr": ": estudo de caso de {{title}}"
 	},
 	"resume": {
 		"title": "Carreira & Formação",
-		"subtitle": "Uma jornada de aprendizado contínuo e liderança técnica.",
+		"subtitle": "Do estágio em engenharia de nuvem à liderança de um time de tráfego e ao software que o sustenta.",
 		"experience_title": "Experiência Profissional",
 		"education_title": "Educação & Crescimento"
 	},
 	"about": {
 		"title": "A Abordagem",
-		"content": "Construo software que não apenas funciona — ele escala e resolve. Conectando código à estratégia e UX, garanto que cada linha entregue valor real ao negócio."
+		"content": "Conecto tráfego pago, software e automação. Opero as campanhas e depois construo as integrações e os fluxos que tornam o resultado mensurável e repetível."
 	},
 	"contact": {
 		"title": "Conectar",
-		"github": "Perfil GitHub",
-		"linkedin": "LinkedIn",
+		"whatsapp_message": "Olá, Vinícius! Vim pelo seu portfólio e quero conversar sobre um projeto.",
 		"sr_tab": "(abre em nova aba)"
 	},
 	"footer": {
-		"copy": "© 2026 Desenvolvido com mentalidade de Engenharia de Produto"
+		"copy": "© 2026 Vinícius Varjão · Growth Engineer · Feito com testes primeiro, React e TypeScript"
 	},
 	"projects": {
 		"dindinho": {
@@ -66,13 +69,9 @@
 			"title": "CheckFacil",
 			"description": "PWA de gerenciamento de eventos com check-in/out em tempo real e arquitetura monorepo escalável."
 		},
-		"lojinho": {
-			"title": "Lojinho do Tatu",
-			"description": "Plataforma de e-commerce full-stack focada em renderização no servidor, padrões modernos de UI e documentação com Storybook."
-		},
-		"portfolio": {
-			"title": "vinimvarjao-portfolio",
-			"description": "Portfólio premium de desenvolvedor focado em TDD, qualidade extrema de código e pipelines de testes automatizados."
+		"central": {
+			"title": "Central Cria 6D",
+			"description": "Plataforma interna de uma agência de tráfego pago: operação de clientes, produção de conteúdo e análise de campanhas em um só lugar. Co-desenvolvida com um sócio."
 		}
 	},
 	"education": {
@@ -86,11 +85,11 @@
 		},
 		"ufcg": {
 			"period": "2019 — 2022",
-			"narrative": "Fundação Acadêmica",
+			"narrative": "Estudos em Ciência da Computação",
 			"institution": "Universidade Federal de Campina Grande (UFCG)",
 			"degree": "Ciência da Computação",
-			"status": "Fundação Acadêmica",
-			"description": "Aprofundamento em design arquitetural, amadurecimento em engenharia colaborativa e otimização de eficiência de código no programa de Ciência da Computação."
+			"status": "Não concluída",
+			"description": "Estudei design arquitetural, engenharia colaborativa e eficiência de código no curso de Ciência da Computação, que não concluí."
 		}
 	},
 	"experience": {
@@ -114,6 +113,168 @@
 			"company": "Uol Compass",
 			"role": "Estagiário de Engenharia de Nuvem",
 			"description": "Reforço e aplicação de conhecimentos em análise de dados, Python, AWS Lambda, computação em nuvem e desenvolvimento ágil de software dentro de uma equipe de engenharia empresarial baseada em Scrum."
+		}
+	},
+	"growth": {
+		"results_title": "Resultados de campanhas",
+		"results_intro": "Números reais de contas de tráfego pago que operei. Os clientes estão anonimizados.",
+		"results": {
+			"roas": {
+				"value": "23,41x",
+				"label": "ROAS, tráfego pago + Instagram",
+				"context": "Negócio com matrículas, nov/2026: R$ 30.372 em vendas com R$ 1.297 investidos no Meta. Só tráfego pago: 19,76x."
+			},
+			"followers": {
+				"value": "R$ 0,44",
+				"label": "custo por novo seguidor",
+				"context": "Perfil de Instagram, 31/10 a 29/11/2026: 547 novos seguidores com R$ 241,69 investidos em campanha de visita ao perfil. A cada 100 visitas, 42 viravam seguidores, contra 30 no mês anterior."
+			},
+			"estimate": {
+				"value": "26,6x",
+				"label": "retorno estimado sobre o investimento",
+				"context": "Provedor de internet, 19/11 a 02/12/2026: 5 vendas de tráfego pago com R$ 1.052 investidos no Meta. Faturamento estimado de R$ 27.965 ao longo da vida do cliente, sendo R$ 4.539 nos primeiros 12 meses."
+			}
+		},
+		"automation_title": "Automações que construí (n8n)",
+		"automation_intro": "Fluxos feitos para contas de clientes. Os dados dos clientes ficam privados, então cada um é descrito pelo que faz.",
+		"automation_category": "Automação / n8n",
+		"automations": {
+			"leads": {
+				"title": "Lead Ads para WhatsApp e planilha",
+				"description": "Um fluxo recebe os leads dos formulários de Lead Ads do Meta de todos os clientes, avisa no WhatsApp e registra cada lead em uma planilha."
+			},
+			"capi": {
+				"title": "CRM para a API de Conversões da Meta",
+				"description": "Devolve as vendas do CRM à Meta como eventos de conversão, com dados do cliente em hash SHA-256, cache de casamento e registro de auditoria, para as campanhas otimizarem por venda real."
+			},
+			"alerts": {
+				"title": "Avisos diários de tráfego no WhatsApp",
+				"description": "Toda manhã lê as campanhas ativas de cada cliente no Meta, confere os números de 3 dias, 7 dias, ontem e vitalício contra regras e envia o aviso no WhatsApp. Um fluxo companheiro avisa quando uma conta de anúncios precisa de recarga."
+			},
+			"ads": {
+				"title": "Webhook para o Meta Ads",
+				"description": "Cria anúncios e criativos no Meta Ads a partir de uma chamada de webhook, com uma cópia de staging para testar com segurança."
+			},
+			"monitor": {
+				"title": "Automonitoramento e alertas de erro",
+				"description": "Verifica as instâncias de WhatsApp (Evolution API) a cada 5 minutos e envia alerta de erro por e-mail e WhatsApp quando um fluxo falha."
+			}
+		}
+	},
+	"central": {
+		"seo": {
+			"title": "Central Cria 6D: estudo de caso | Vinícius Varjão",
+			"description": "Estudo de caso da Central Cria 6D, plataforma interna de uma agência de tráfego pago (React, TypeScript, Supabase). Repositório privado."
+		},
+		"back": "Voltar aos projetos",
+		"eyebrow": "Estudo de caso",
+		"title": "Central Cria 6D",
+		"lead": "A plataforma que uma agência de tráfego pago usa para operar clientes, produzir conteúdo e ler campanhas em um só lugar. Construo em parceria com um sócio, com o aval da agência.",
+		"facts_label": "Resumo do projeto",
+		"facts": {
+			"role": {
+				"label": "Meu papel",
+				"value": "Co-desenvolvimento: front-end, banco de dados, integrações e testes"
+			},
+			"period": {
+				"label": "Desde",
+				"value": "Agosto de 2025"
+			},
+			"status": {
+				"label": "Status",
+				"value": "Em produção"
+			},
+			"repo": {
+				"label": "Código",
+				"value": "Repositório privado"
+			},
+			"stack": {
+				"label": "Stack",
+				"value": "React, TypeScript, Vite, Tailwind, shadcn/ui, Supabase"
+			}
+		},
+		"what": {
+			"title": "O que ela faz",
+			"items": {
+				"hub": {
+					"title": "Central de operação",
+					"body": "Uma home que reúne o dia da agência: clientes, pendências e atalhos para cada rotina."
+				},
+				"flow": {
+					"title": "Documento Único e fluxo de produção",
+					"body": "Cada peça de conteúdo percorre 8 etapas, do briefing à entrega, com responsáveis e status visíveis em um editor só."
+				},
+				"meta": {
+					"title": "Meta Ads sincronizado",
+					"body": "Verificação de contas, sincronização de insights e recarga de histórico em janelas, por funções rodando no servidor."
+				},
+				"analyst": {
+					"title": "Análise assistida",
+					"body": "Uma API para o analista de tráfego e um chat com IA, ambos sem acesso a SQL livre: só o que foi exposto de propósito."
+				}
+			}
+		},
+		"arch": {
+			"title": "Arquitetura",
+			"intro": "O front-end fala com o Supabase, que guarda os dados e roda a lógica de servidor. As integrações e os agentes passam pelas mesmas portas.",
+			"aria": "Diagrama de arquitetura, descrito na lista abaixo.",
+			"nodes": {
+				"ui": {
+					"title": "Interface",
+					"body": "React, TypeScript, Vite, Tailwind e shadcn/ui. Telas da operação e editor do Documento Único."
+				},
+				"supabase": {
+					"title": "Supabase",
+					"body": "Postgres com mais de 180 migrações versionadas, autenticação e 12 edge functions para a lógica de servidor."
+				},
+				"meta": {
+					"title": "Meta Ads",
+					"body": "Contas de anúncio, insights e histórico, sincronizados por funções agendadas e janelas de recarga."
+				},
+				"agents": {
+					"title": "Agentes e API do analista",
+					"body": "Acessam os dados com o token do próprio usuário, nunca com a chave de serviço, e sem SQL livre."
+				}
+			}
+		},
+		"eng": {
+			"title": "Como é construído",
+			"items": {
+				"tests": {
+					"title": "Testes em três camadas",
+					"body": "Mais de 90 arquivos de teste no front-end, testes end-to-end e testes SQL para o banco."
+				},
+				"envs": {
+					"title": "Três ambientes",
+					"body": "Docker local com dados sintéticos, homologação e produção. Foi no ambiente local que tirei as telas abaixo."
+				},
+				"docs": {
+					"title": "Documentação como fonte de verdade",
+					"body": "Uma pasta de docs e um AGENTS.md com as regras de engenharia, que agentes e pessoas seguem do mesmo jeito."
+				},
+				"security": {
+					"title": "Segurança por padrão",
+					"body": "Acesso administrativo com o JWT de quem está operando e API do analista sem SQL livre."
+				}
+			}
+		},
+		"shots": {
+			"title": "Telas",
+			"note": "Capturas do ambiente local, com dados sintéticos. Nenhum dado de cliente aparece aqui.",
+			"hub": {
+				"alt": "Home da Central Cria 6D com os atalhos de operação, em dados de teste",
+				"caption": "A central de operação"
+			},
+			"flow": {
+				"alt": "Editor do Documento Único com o fluxo de produção em 8 etapas, em dados de teste",
+				"caption": "Documento Único e o fluxo de produção em 8 etapas"
+			}
+		},
+		"cta": {
+			"title": "Quer ver por dentro?",
+			"body": "O código é privado, mas eu apresento a plataforma e o código em uma call curta.",
+			"button": "Pedir um walkthrough",
+			"message": "Oi, Vinícius! Vi o estudo de caso da Central Cria 6D e queria um walkthrough."
 		}
 	}
 }

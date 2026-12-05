@@ -22,7 +22,7 @@
 
 ## Quem é Vinícius Varjão?
 
-Vinícius Varjão é Growth Engineer no Brasil. Ele constrói software, operações de tráfego pago e automações que ajudam empresas a crescer com mais clareza, eficiência e controle. Atua entre engenharia e aquisição: PWAs, APIs, integrações de CRM, relatórios e operação de campanhas. Estudou Análise e Desenvolvimento de Sistemas na UNINASSAU e Ciência da Computação na UFCG. Este site é o portfólio e o hub de contato dele.
+Vinícius Varjão é Growth Engineer no Brasil. Ele constrói software, operações de tráfego pago e automações que ajudam empresas a crescer com mais clareza, eficiência e controle. Atua entre engenharia e aquisição: PWAs, APIs, integrações de CRM, relatórios e operação de campanhas. Formou-se em Análise e Desenvolvimento de Sistemas na UNINASSAU e cursou Ciência da Computação na UFCG (não concluída). Este site é o portfólio e o hub de contato dele.
 
 ## O que é este repositório?
 
@@ -55,6 +55,7 @@ Vinícius Varjão é Growth Engineer no Brasil. Ele constrói software, operaç�
 | `/:lang` | Portfólio profissional completo (`pt` ou `en`) |
 | `/bio` | Redireciona para o hub de contato no idioma |
 | `/:lang/bio` | Hub de contato mobile-first (`pt` ou `en`) |
+| `/:lang/projects/central-cria-6d` | Estudo de caso de um projeto privado: telas com dados sintéticos, arquitetura e walkthrough sob demanda |
 
 ### Hub de contato `/bio`
 
@@ -71,13 +72,15 @@ A `/bio` foi pensada para o Instagram e outros perfis sociais, onde um caminho r
 
 ## 🔎 SEO e otimização para mecanismos de resposta (AEO)
 
-O site é uma SPA renderizada no cliente, então buscadores e mecanismos de resposta recebem os sinais por arquivos estáticos e metadados que não dependem de executar JavaScript:
+O site é uma SPA renderizada no cliente, com um arquivo HTML estático gerado por rota, então buscadores e mecanismos de resposta recebem os sinais sem executar JavaScript:
 
-- **Entidade em primeiro lugar**: o `index.html` traz um `@graph` do schema.org com `WebSite` e `Person` (nome, cargo, perfis em `sameAs`, formação). E-mail, telefone e empregador ficam de fora de propósito.
-- **Canonical + hreflang**: [`src/seo.ts`](src/seo.ts) guarda o host canônico; a rota de idioma define `<link rel="canonical">`, título e descrição por página, e o [`public/sitemap.xml`](public/sitemap.xml) lista todas as rotas com alternativas `pt-BR`/`en`.
-- **Fallback `<noscript>`**: um resumo em HTML puro, com links, para rastreadores que não executam JavaScript.
+- **Rotas pré-renderizadas**: a SPA continua, mas o `npm run build` também roda [`scripts/prerender.ts`](scripts/prerender.ts), que grava um HTML estático por rota (`dist/pt.html`, `dist/en/bio.html`, ...). Cada arquivo tem título, descrição, canonical, alternativas `hreflang`, tags Open Graph/Twitter, JSON-LD e um resumo em `<noscript>` no idioma da página, então rastreadores que não executam JavaScript leem a página certa. O texto vem dos mesmos arquivos de tradução do app, então não diverge. Não é renderização completa no servidor: quem tem JavaScript continua recebendo a página renderizada no cliente.
+- **Entidade em primeiro lugar**: o `index.html` traz um `@graph` do schema.org com `WebSite` e `Person` (nome, cargo, perfis em `sameAs`, formação); o estudo de caso soma um `Article` e um `BreadcrumbList`. E-mail, telefone e empregador ficam de fora de propósito.
+- **Um head por página**: [`src/seo.ts`](src/seo.ts) guarda o host canônico e o título e a descrição de cada página; [`src/head.ts`](src/head.ts) aplica no navegador e o build grava os mesmos valores nos arquivos estáticos. O [`public/sitemap.xml`](public/sitemap.xml) lista todas as rotas com alternativas `pt-BR`/`en`.
+- **nginx**: endereços desconhecidos devolvem 404 de verdade (com `noindex`), a barra final redireciona para a URL canônica e os arquivos de texto saem com gzip.
+- **Prévia social**: [`public/og-card.png`](public/og-card.png), 1200x630, com `summary_large_image`.
 - **[`llms.txt`](public/llms.txt)** e [`robots.txt`](public/robots.txt): descrição curta e legível por máquina da pessoa e das páginas. O `llms.txt` é uma convenção emergente, sem garantia de que algum mecanismo o leia.
-- **Testes**: [`src/__tests__/seo.test.ts`](src/__tests__/seo.test.ts) e [`tests/e2e/seo.spec.ts`](tests/e2e/seo.spec.ts) mantêm dados estruturados, texto visível do hero, sitemap e URLs canônicas em sincronia.
+- **Testes**: [`src/__tests__/seo.test.ts`](src/__tests__/seo.test.ts), [`scripts/render-page.test.ts`](scripts/render-page.test.ts) e [`tests/e2e/seo.spec.ts`](tests/e2e/seo.spec.ts) mantêm dados estruturados, páginas estáticas, sitemap e URLs canônicas em sincronia.
 
 Se o domínio de produção mudar, atualize `SITE_URL` em `src/seo.ts` e as cópias estáticas em `index.html`, `public/sitemap.xml`, `public/robots.txt` e `public/llms.txt`.
 
@@ -87,7 +90,7 @@ Se o domínio de produção mudar, atualize `SITE_URL` em `src/seo.ts` e as cóp
 
 ### Pré-requisitos
 
-- **Node.js 20.19+ ou 22.12+** (faixa exigida pelo Vite 8; a imagem Docker usa Node 20)
+- **Node.js 22.18+ ou 24** (o Vite 8 exige 20.19+/22.12+; a etapa `scripts/prerender.ts` do build executa TypeScript nativamente, disponível a partir da 22.18; a imagem Docker usa Node 24)
 - Git
 
 ### Instalação
@@ -114,6 +117,7 @@ http://localhost:5173/pt
 http://localhost:5173/en
 http://localhost:5173/pt/bio
 http://localhost:5173/en/bio
+http://localhost:5173/en/projects/central-cria-6d
 ```
 
 ### Scripts
@@ -121,7 +125,7 @@ http://localhost:5173/en/bio
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Inicia o servidor de desenvolvimento do Vite |
-| `npm run build` | Checa os tipos (`tsc -b`) e gera o build de produção |
+| `npm run build` | Checa os tipos (`tsc -b`), gera o build de produção e pré-renderiza cada rota |
 | `npm run preview` | Serve o build de produção localmente |
 | `npm run lint` | Roda as checagens do Biome |
 | `npm run lint:fix` | Roda as checagens do Biome e aplica as correções |
@@ -153,8 +157,8 @@ http://localhost:5173/en/bio
 │   ├── __tests__/       # Testes unitários/componentes (Vitest)
 │   └── test/            # Setup do Vitest
 ├── tests/               # Playwright: specs E2E, page objects, fixtures, helpers
-├── public/              # Assets estáticos (bio-assets, flags, manifest, robots.txt, sitemap.xml, llms.txt)
-├── scripts/setup.mjs    # Setup multiplataforma, feito uma única vez
+├── public/              # Assets estáticos (bio-assets, case-assets, flags, manifest, robots.txt, sitemap.xml, llms.txt)
+├── scripts/             # setup.mjs (setup único) e o pré-render do build
 ├── .agents/             # Regras (CLAUDE.md) e workflows para agentes de IA
 ├── .playwright-wizard-mcp/  # Conhecimento persistente da interface para automação
 ├── Dockerfile · nginx.conf · docker-compose.yaml
@@ -214,6 +218,6 @@ docker run -p 8080:80 portfolio
 
 ## 📄 Licença
 
-Distribuído sob a [Licença MIT](LICENSE), exceto `public/bio-assets/` (logos e símbolos da ForjaCorp, foto do autor), que tem todos os direitos reservados; as fontes mantêm suas próprias licenças.
+Distribuído sob a [Licença MIT](LICENSE). O [NOTICE](NOTICE) lista o que ela não cobre: `public/bio-assets/` (logos e símbolos da ForjaCorp, foto do autor) tem todos os direitos reservados, e as fontes mantêm suas próprias licenças.
 
 Feito com ❤️ por **Vinícius Varjão** em 2026.

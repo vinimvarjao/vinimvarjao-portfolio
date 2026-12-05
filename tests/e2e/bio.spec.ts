@@ -129,7 +129,7 @@ test.describe("Bio contact hub", () => {
 		);
 		await expect(page.getByRole("link", { name: "E-mail" })).toHaveAttribute(
 			"href",
-			"mailto:moraesvxp@gmail.com",
+			"mailto:vinimvarjao@gmail.com",
 		);
 	});
 

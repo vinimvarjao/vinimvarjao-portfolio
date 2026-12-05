@@ -1,38 +1,42 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { contactLinks, isExternal } from "../contacts";
 import { SkillsMarquee, StatusBadge, Sticker } from "./Common";
-import { ExternalIcon, GitHubIcon, LinkedInIcon } from "./Icons";
+import { GitHubIcon } from "./Icons";
 
 const projects = [
 	{
 		id: 1,
+		titleKey: "central",
+		category: "Internal Platform / SaaS",
+		tags: ["React", "TypeScript", "Supabase", "Tailwind"],
+		repoUrl: null,
+	},
+	{
+		id: 2,
 		titleKey: "dindinho",
 		category: "Fintech / PWA",
 		tags: ["Angular", "Node.js", "Prisma", "MySQL"],
 		repoUrl: "https://github.com/forjacorp/dindinho",
 	},
 	{
-		id: 2,
+		id: 3,
 		titleKey: "checkfacil",
 		category: "Event Management / PWA",
 		tags: ["React", "Node.js", "TypeScript", "Turborepo"],
 		repoUrl: "https://github.com/forjacorp/checkFacil",
 	},
-	{
-		id: 3,
-		titleKey: "lojinho",
-		category: "E-commerce Study",
-		tags: ["Next.js", "React", "Tailwind CSS", "Storybook"],
-		repoUrl: "https://github.com/pwdbymoral/lojinho-do-tatu-nextjs",
-		liveUrl: "https://lojinhodotatu.vercel.app",
-	},
-	{
-		id: 4,
-		titleKey: "portfolio",
-		category: "Personal Portfolio",
-		tags: ["React", "TypeScript", "Playwright", "Vitest"],
-		repoUrl: "https://github.com/pwdbymoral/vinimvarjao-portfolio",
-	},
+];
+
+const results = ["roas", "followers", "estimate"];
+
+const automations = [
+	{ key: "leads", tags: ["n8n", "Meta Lead Ads", "WhatsApp", "Sheets"] },
+	{ key: "capi", tags: ["n8n", "Meta CAPI", "SHA-256", "Webhooks"] },
+	{ key: "alerts", tags: ["n8n", "Meta Ads API", "WhatsApp"] },
+	{ key: "ads", tags: ["n8n", "Meta Ads API", "Webhooks"] },
+	{ key: "monitor", tags: ["n8n", "Evolution API", "Gmail"] },
 ];
 
 const skills = [
@@ -60,7 +64,8 @@ const experience = [
 ];
 
 export const Portfolio = () => {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
+	const lang = i18n.language.startsWith("en") ? "en" : "pt";
 	const [activeCard, setActiveCard] = useState<"exp" | "edu">("exp");
 
 	useEffect(() => {
@@ -96,30 +101,30 @@ export const Portfolio = () => {
 					</div>
 
 					<Sticker
-						text={t("stickers.infra")}
+						text={t("stickers.paid")}
 						top="15%"
 						right="5%"
 						rotation="5deg"
 						className="sticker-1"
 					/>
 					<Sticker
-						text={t("stickers.product")}
-						top="45%"
-						left="2%"
+						text={t("stickers.automation")}
+						top="38%"
+						right="6%"
 						rotation="-8deg"
 						className="sticker-2"
 					/>
 					<Sticker
-						text={t("stickers.ux")}
+						text={t("stickers.tdd")}
 						top="75%"
 						right="3%"
 						rotation="3deg"
 						className="sticker-3"
 					/>
 					<Sticker
-						text={t("stickers.business")}
+						text={t("stickers.roas")}
 						top="92%"
-						left="-2%"
+						left="2%"
 						rotation="12deg"
 						className="sticker-4"
 					/>
@@ -131,70 +136,112 @@ export const Portfolio = () => {
 			<section id="work" className="section">
 				<div className="container">
 					<h2>{t("work.title")}</h2>
-					<div className="grid">
-						{projects.map((project) => (
-							<div key={project.id} className="card">
-								<div className="card-category">{project.category}</div>
-								<h3 className="card-title">
-									{t(`projects.${project.titleKey}.title`)}
-								</h3>
-								<p style={{ fontWeight: 600, marginBottom: "1.5rem" }}>
-									{t(`projects.${project.titleKey}.description`)}
-								</p>
-								<div className="card-footer">
-									{project.tags.map((tag) => (
-										<span key={tag} className="tag">
-											{tag}
-										</span>
-									))}
-								</div>
-								<div
-									style={{
-										marginTop: "2rem",
-										display: "flex",
-										flexDirection: "column",
-										gap: "1rem",
-									}}
-								>
-									<a
-										href={project.repoUrl}
-										className="btn"
-										style={{ padding: "0.5rem 1rem", fontSize: "0.9rem" }}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										<GitHubIcon />
-										{t("work.view_source")}
-										<span className="sr-only">
-											{t("work.github_sr", {
-												title: t(`projects.${project.titleKey}.title`),
-											})}
-										</span>
-									</a>
-									{project.liveUrl && (
-										<a
-											href={project.liveUrl}
-											className="btn"
-											style={{
-												padding: "0.5rem 1rem",
-												fontSize: "0.9rem",
-												background: "var(--accent-primary)",
-											}}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											<ExternalIcon />
-											{t("work.live_demo")}
-											<span className="sr-only">
-												{t("work.demo_sr", {
-													title: t(`projects.${project.titleKey}.title`),
-												})}
+
+					<div id="results">
+						<h3>{t("growth.results_title")}</h3>
+						<p className="section-intro">{t("growth.results_intro")}</p>
+						<ul className="stats-grid">
+							{results.map((key) => (
+								<li key={key} className="stat-card">
+									<p className="stat-value">
+										{t(`growth.results.${key}.value`)}
+									</p>
+									<p className="stat-label">
+										{t(`growth.results.${key}.label`)}
+									</p>
+									<p>{t(`growth.results.${key}.context`)}</p>
+								</li>
+							))}
+						</ul>
+					</div>
+
+					<div id="automations" data-testid="automations">
+						<h3>{t("growth.automation_title")}</h3>
+						<p className="section-intro">{t("growth.automation_intro")}</p>
+						<div className="grid">
+							{automations.map((item) => (
+								<div key={item.key} className="card">
+									<div className="card-category">
+										{t("growth.automation_category")}
+									</div>
+									<h4 className="card-title">
+										{t(`growth.automations.${item.key}.title`)}
+									</h4>
+									<p style={{ fontWeight: 600, marginBottom: "1.5rem" }}>
+										{t(`growth.automations.${item.key}.description`)}
+									</p>
+									<div className="card-footer">
+										{item.tags.map((tag) => (
+											<span key={tag} className="tag">
+												{tag}
 											</span>
-										</a>
-									)}
+										))}
+									</div>
 								</div>
-							</div>
-						))}
+							))}
+						</div>
+					</div>
+
+					<div id="code-projects">
+						<h3>{t("work.code_title")}</h3>
+						<div className="grid">
+							{projects.map((project) => (
+								<div key={project.id} className="card">
+									<div className="card-category">{project.category}</div>
+									<h4 className="card-title">
+										{t(`projects.${project.titleKey}.title`)}
+									</h4>
+									<p style={{ fontWeight: 600, marginBottom: "1.5rem" }}>
+										{t(`projects.${project.titleKey}.description`)}
+									</p>
+									<div className="card-footer">
+										{project.tags.map((tag) => (
+											<span key={tag} className="tag">
+												{tag}
+											</span>
+										))}
+									</div>
+									<div style={{ marginTop: "2rem" }}>
+										{project.repoUrl ? (
+											<a
+												href={project.repoUrl}
+												className="btn"
+												style={{ padding: "0.5rem 1rem", fontSize: "0.9rem" }}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												<GitHubIcon />
+												{t("work.view_source")}
+												<span className="sr-only">
+													{t("work.github_sr", {
+														title: t(`projects.${project.titleKey}.title`),
+													})}
+												</span>
+											</a>
+										) : (
+											<>
+												<p className="private-badge">
+													{t("work.private_repo")}
+												</p>
+												<Link
+													to="/$lang/projects/central-cria-6d"
+													params={{ lang }}
+													className="btn btn-primary"
+													style={{ padding: "0.5rem 1rem", fontSize: "0.9rem" }}
+												>
+													{t("work.view_case")}
+													<span className="sr-only">
+														{t("work.case_sr", {
+															title: t(`projects.${project.titleKey}.title`),
+														})}
+													</span>
+												</Link>
+											</>
+										)}
+									</div>
+								</div>
+							))}
+						</div>
 					</div>
 				</div>
 			</section>
@@ -320,26 +367,29 @@ export const Portfolio = () => {
 				<div className="container">
 					<h2>{t("contact.title")}</h2>
 					<div className="grid">
-						<a
-							href="https://github.com/pwdbymoral"
-							className="btn"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<GitHubIcon />
-							{t("contact.github")}
-							<span className="sr-only"> {t("contact.sr_tab")}</span>
-						</a>
-						<a
-							href="https://linkedin.com/in/vinimvarjao"
-							className="btn"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<LinkedInIcon />
-							{t("contact.linkedin")}
-							<span className="sr-only"> {t("contact.sr_tab")}</span>
-						</a>
+						{contactLinks(t("contact.whatsapp_message")).map(
+							({ label, href, icon: Icon }, index) => (
+								<a
+									key={label}
+									href={href}
+									className={index === 0 ? "btn btn-primary" : "btn"}
+									{...(isExternal(href) && {
+										target: "_blank",
+										rel: "noopener noreferrer",
+									})}
+								>
+									<Icon
+										aria-hidden="true"
+										title={label}
+										style={{ marginRight: "8px" }}
+									/>
+									{label}
+									{isExternal(href) && (
+										<span className="sr-only"> {t("contact.sr_tab")}</span>
+									)}
+								</a>
+							),
+						)}
 					</div>
 				</div>
 			</section>

@@ -7,6 +7,8 @@ interface HeaderProps {
 	isMobileMenuOpen: boolean;
 	setIsMobileMenuOpen: (open: boolean) => void;
 	handleNavClick: (card: "exp" | "edu") => void;
+	/** Prefix for in-page anchors; set on pages other than the portfolio home. */
+	homePath?: string;
 }
 
 export const Header = ({
@@ -15,6 +17,7 @@ export const Header = ({
 	isMobileMenuOpen,
 	setIsMobileMenuOpen,
 	handleNavClick,
+	homePath = "",
 }: HeaderProps) => {
 	const { t, i18n } = useTranslation();
 	const navigate = useNavigate();
@@ -22,7 +25,11 @@ export const Header = ({
 
 	const changeLanguage = (newLang: string) => {
 		i18n.changeLanguage(newLang);
-		navigate({ to: `/${newLang}`, replace: true });
+		navigate({
+			to: ".",
+			params: (previous) => ({ ...previous, lang: newLang }),
+			replace: true,
+		});
 	};
 
 	return (
@@ -44,7 +51,7 @@ export const Header = ({
 							}}
 						>
 							<li>
-								<a href="#work" className="nav-link">
+								<a href={`${homePath}#work`} className="nav-link">
 									{t("nav.work")}
 								</a>
 							</li>
@@ -67,12 +74,12 @@ export const Header = ({
 								</button>
 							</li>
 							<li>
-								<a href="#about" className="nav-link">
+								<a href={`${homePath}#about`} className="nav-link">
 									{t("nav.about")}
 								</a>
 							</li>
 							<li>
-								<a href="#contact" className="nav-link">
+								<a href={`${homePath}#contact`} className="nav-link">
 									{t("nav.contact")}
 								</a>
 							</li>

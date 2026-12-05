@@ -1,6 +1,7 @@
 import {
 	createRootRoute,
 	Outlet,
+	useNavigate,
 	useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -15,7 +16,11 @@ function RootLayout() {
 	const pathname = useRouterState({
 		select: (state) => state.location.pathname,
 	});
+	const navigate = useNavigate();
 	const isBioPage = pathname === "/bio" || pathname.endsWith("/bio");
+	const lang = pathname.startsWith("/en") ? "en" : "pt";
+	// Pages under /:lang/projects/ sit outside the portfolio home.
+	const homePath = pathname.includes("/projects/") ? `/${lang}` : "";
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isVisible, setIsVisible] = useState(false);
 	const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -44,12 +49,18 @@ function RootLayout() {
 
 	const handleNavClick = (card: "exp" | "edu") => {
 		setIsMobileMenuOpen(false);
-		const element = document.getElementById("resume");
-		if (element) {
-			element.scrollIntoView({ behavior: "smooth" });
+		const dispatchCard = () =>
+			// Updates the active card in the Portfolio component
+			window.dispatchEvent(new CustomEvent("setActiveCard", { detail: card }));
+		if (homePath) {
+			// Leaving a project page: wait for the portfolio to mount before choosing the card.
+			navigate({ to: "/$lang", params: { lang }, hash: "resume" }).then(() =>
+				setTimeout(dispatchCard, 0),
+			);
+			return;
 		}
-		// Dispatch event to update active card in Portfolio component
-		window.dispatchEvent(new CustomEvent("setActiveCard", { detail: card }));
+		document.getElementById("resume")?.scrollIntoView({ behavior: "smooth" });
+		dispatchCard();
 	};
 
 	const scrollToTop = () => {
@@ -66,9 +77,10 @@ function RootLayout() {
 				isMobileMenuOpen={isMobileMenuOpen}
 				setIsMobileMenuOpen={setIsMobileMenuOpen}
 				handleNavClick={handleNavClick}
+				homePath={homePath}
 			/>
 			<Outlet />
-			<Footer handleNavClick={handleNavClick} />
+			<Footer handleNavClick={handleNavClick} homePath={homePath} />
 			{isVisible && (
 				<button
 					type="button"

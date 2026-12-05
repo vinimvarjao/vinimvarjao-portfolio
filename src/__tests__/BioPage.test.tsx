@@ -59,7 +59,7 @@ describe("BioPage", () => {
 			["Instagram", "https://www.instagram.com/vinimvarjao/"],
 			["GitHub", "https://github.com/pwdbymoral"],
 			["Twitter", "https://x.com/vinimvarjao"],
-			["E-mail", "mailto:moraesvxp@gmail.com"],
+			["E-mail", "mailto:vinimvarjao@gmail.com"],
 		] as const;
 
 		for (const [label, href] of expectedContacts) {

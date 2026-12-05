@@ -68,6 +68,8 @@ describe("entity metadata (the person is the product)", () => {
 				"https://x.com/vinimvarjao",
 			]),
 		);
+		expect(JSON.stringify(person?.alumniOf)).toContain("UNINASSAU");
+		expect(JSON.stringify(person?.alumniOf)).not.toContain("UFCG");
 		expect(person).not.toHaveProperty("email");
 		expect(person).not.toHaveProperty("telephone");
 		expect(person).not.toHaveProperty("worksFor");
@@ -103,7 +105,14 @@ describe("entity metadata (the person is the product)", () => {
 describe("crawler files", () => {
 	it("lists every localized page in the sitemap with hreflang alternates", () => {
 		const sitemap = read("public/sitemap.xml");
-		for (const path of ["/pt", "/en", "/pt/bio", "/en/bio"]) {
+		for (const path of [
+			"/pt",
+			"/en",
+			"/pt/bio",
+			"/en/bio",
+			"/pt/projects/central-cria-6d",
+			"/en/projects/central-cria-6d",
+		]) {
 			expect(sitemap).toContain(`<loc>${SITE_URL}${path}</loc>`);
 		}
 		expect(sitemap).toContain(
@@ -126,5 +135,6 @@ describe("crawler files", () => {
 		expect(llms).toContain("Growth Engineer");
 		expect(llms).toContain(`${SITE_URL}/en`);
 		expect(llms).toContain("https://github.com/pwdbymoral");
+		expect(llms).toContain(`${SITE_URL}/en/projects/central-cria-6d`);
 	});
 });
