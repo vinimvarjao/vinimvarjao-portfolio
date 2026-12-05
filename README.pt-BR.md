@@ -17,7 +17,7 @@
 | **Pessoa** | Vinícius Varjão, Growth Engineer (software, tráfego pago, automação, integrações) |
 | **Site no ar** | [vinimvarjao.forjacorp.com](https://vinimvarjao.forjacorp.com) ([Português](https://vinimvarjao.forjacorp.com/pt) · [English](https://vinimvarjao.forjacorp.com/en)) |
 | **Hub de contato** | [/pt/bio](https://vinimvarjao.forjacorp.com/pt/bio) · [/en/bio](https://vinimvarjao.forjacorp.com/en/bio) |
-| **Perfis** | [LinkedIn](https://www.linkedin.com/in/vinimvarjao/) · [GitHub](https://github.com/pwdbymoral) · [Instagram](https://www.instagram.com/vinimvarjao/) · [X](https://x.com/vinimvarjao) |
+| **Perfis** | [LinkedIn](https://www.linkedin.com/in/vinimvarjao/) · [GitHub](https://github.com/vinimvarjao) · [Instagram](https://www.instagram.com/vinimvarjao/) · [X](https://x.com/vinimvarjao) |
 | **Este repositório** | React 19 + TypeScript + Vite, bilíngue (pt-BR/en), TDD, WCAG 2.1 AA, Docker + Nginx |
 
 ## Quem é Vinícius Varjão?
@@ -96,7 +96,7 @@ Se o domínio de produção mudar, atualize `SITE_URL` em `src/seo.ts` e as cóp
 ### Instalação
 
 ```bash
-git clone https://github.com/pwdbymoral/vinimvarjao-portfolio.git
+git clone https://github.com/vinimvarjao/vinimvarjao-portfolio.git
 cd vinimvarjao-portfolio
 npm run setup
 ```
@@ -211,7 +211,7 @@ docker run -p 8080:80 portfolio
 
 - **Especialidades**: desenvolvimento de software, mídia paga, automação e integrações.
 - **Posicionamento**: Growth Engineering, que conecta tecnologia, aquisição e operação do negócio.
-- **GitHub**: [@pwdbymoral](https://github.com/pwdbymoral)
+- **GitHub**: [@vinimvarjao](https://github.com/vinimvarjao)
 - **LinkedIn**: [vinimvarjao](https://www.linkedin.com/in/vinimvarjao/)
 
 ---

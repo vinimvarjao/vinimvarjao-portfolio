@@ -35,7 +35,7 @@ describe("entity metadata (the person is the product)", () => {
 		expect(indexHtml).toContain(
 			`<meta property="og:url" content="${SITE_URL}/" />`,
 		);
-		expect(indexHtml).not.toContain('github.com/pwdbymoral" />');
+		expect(indexHtml).not.toContain('github.com/vinimvarjao" />');
 		expect(indexHtml).not.toContain("/og-image.png");
 	});
 
@@ -63,7 +63,7 @@ describe("entity metadata (the person is the product)", () => {
 		expect(person?.sameAs).toEqual(
 			expect.arrayContaining([
 				"https://www.linkedin.com/in/vinimvarjao/",
-				"https://github.com/pwdbymoral",
+				"https://github.com/vinimvarjao",
 				"https://www.instagram.com/vinimvarjao/",
 				"https://x.com/vinimvarjao",
 			]),
@@ -138,7 +138,7 @@ describe("crawler files", () => {
 		expect(llms.startsWith("# Vinícius Varjão")).toBe(true);
 		expect(llms).toContain("Growth Engineer");
 		expect(llms).toContain(`${SITE_URL}/en`);
-		expect(llms).toContain("https://github.com/pwdbymoral");
+		expect(llms).toContain("https://github.com/vinimvarjao");
 		expect(llms).toContain(`${SITE_URL}/en/projects/central-cria-6d`);
 	});
 });

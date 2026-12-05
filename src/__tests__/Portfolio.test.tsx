@@ -105,7 +105,7 @@ describe("Portfolio Component", () => {
 			["LinkedIn", "https://www.linkedin.com/in/vinimvarjao/"],
 			["Instagram", "https://www.instagram.com/vinimvarjao/"],
 			["Twitter", "https://x.com/vinimvarjao"],
-			["GitHub", "https://github.com/pwdbymoral"],
+			["GitHub", "https://github.com/vinimvarjao"],
 		] as const;
 		for (const [name, href] of expected) {
 			expect(

@@ -102,7 +102,7 @@ test.describe("Portfolio Core Functionality", () => {
 			["Instagram", "https://www.instagram.com/vinimvarjao/"],
 			["Twitter", "https://x.com/vinimvarjao"],
 			["E-mail", "mailto:vinimvarjao@gmail.com"],
-			["GitHub", "https://github.com/pwdbymoral"],
+			["GitHub", "https://github.com/vinimvarjao"],
 		] as const;
 		for (const [name, href] of expected) {
 			await expect(

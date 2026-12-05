@@ -31,8 +31,8 @@ const SITES: Record<
 	emberpick: {
 		site: "https://emberpick.forjacorp.com",
 		compare: { en: "/compare/", pt: "/pt-br/comparar/" },
-		github: "https://github.com/pwdbymoral/emberpick",
-		releases: "https://github.com/pwdbymoral/emberpick/releases/latest",
+		github: "https://github.com/vinimvarjao/emberpick",
+		releases: "https://github.com/vinimvarjao/emberpick/releases/latest",
 		what: ["home", "recs", "where", "debloat"],
 		how: ["noroot", "nogradle", "replay"],
 		limits: ["devices", "os6", "net"],
@@ -60,8 +60,8 @@ const SITES: Record<
 	canivety: {
 		site: "https://canivety.forjacorp.com",
 		compare: { en: "/compare/", pt: "/pt-br/comparar/" },
-		github: "https://github.com/pwdbymoral/canivety",
-		releases: "https://github.com/pwdbymoral/canivety/releases/latest",
+		github: "https://github.com/vinimvarjao/canivety",
+		releases: "https://github.com/vinimvarjao/canivety/releases/latest",
 		what: ["webcam", "bluetooth", "system", "backup"],
 		how: ["modules", "off", "selftest"],
 		limits: ["tested", "flatpak", "webcam"],

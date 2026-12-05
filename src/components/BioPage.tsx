@@ -30,8 +30,8 @@ const contacts = [
 	},
 	{
 		label: "GitHub",
-		href: "https://github.com/pwdbymoral",
-		handle: "@pwdbymoral",
+		href: "https://github.com/vinimvarjao",
+		handle: "@vinimvarjao",
 		icon: FaGithub,
 	},
 	{

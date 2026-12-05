@@ -57,7 +57,7 @@ describe("BioPage", () => {
 		const expectedContacts = [
 			["LinkedIn", "https://www.linkedin.com/in/vinimvarjao/"],
 			["Instagram", "https://www.instagram.com/vinimvarjao/"],
-			["GitHub", "https://github.com/pwdbymoral"],
+			["GitHub", "https://github.com/vinimvarjao"],
 			["Twitter", "https://x.com/vinimvarjao"],
 			["E-mail", "mailto:vinimvarjao@gmail.com"],
 		] as const;

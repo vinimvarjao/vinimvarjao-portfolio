@@ -11,7 +11,7 @@
 	"homepage": "https://vinimvarjao.forjacorp.com",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/pwdbymoral/vinimvarjao-portfolio.git"
+		"url": "git+https://github.com/vinimvarjao/vinimvarjao-portfolio.git"
 	},
 	"engines": {
 		"node": ">=22.18"

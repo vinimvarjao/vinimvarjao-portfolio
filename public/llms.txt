@@ -19,10 +19,10 @@
 ## Profiles
 
 - [LinkedIn](https://www.linkedin.com/in/vinimvarjao/)
-- [GitHub](https://github.com/pwdbymoral)
+- [GitHub](https://github.com/vinimvarjao)
 - [Instagram](https://www.instagram.com/vinimvarjao/)
 - [X](https://x.com/vinimvarjao)
 
 ## About this site
 
-- [Source code](https://github.com/pwdbymoral/vinimvarjao-portfolio): React 19, TypeScript, Vite, TanStack Router, i18next, built test-first with Playwright and Vitest. MIT license.
+- [Source code](https://github.com/vinimvarjao/vinimvarjao-portfolio): React 19, TypeScript, Vite, TanStack Router, i18next, built test-first with Playwright and Vitest. MIT license.

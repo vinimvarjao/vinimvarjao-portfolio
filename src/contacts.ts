@@ -38,7 +38,7 @@ export const contactLinks = (whatsappMessage: string): ContactLink[] => [
 		icon: FaInstagram,
 	},
 	{ label: "Twitter", href: "https://x.com/vinimvarjao", icon: FaTwitter },
-	{ label: "GitHub", href: "https://github.com/pwdbymoral", icon: FaGithub },
+	{ label: "GitHub", href: "https://github.com/vinimvarjao", icon: FaGithub },
 ];
 
 /** mailto links stay in the same tab; everything else opens a new one. */

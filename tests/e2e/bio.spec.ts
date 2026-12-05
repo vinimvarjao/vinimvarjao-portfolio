@@ -121,7 +121,7 @@ test.describe("Bio contact hub", () => {
 		);
 		await expect(page.getByRole("link", { name: "GitHub" })).toHaveAttribute(
 			"href",
-			"https://github.com/pwdbymoral",
+			"https://github.com/vinimvarjao",
 		);
 		await expect(page.getByRole("link", { name: "Twitter" })).toHaveAttribute(
 			"href",

@@ -126,14 +126,14 @@ const OSS_KEYS = {
 		how: ["noroot", "nogradle", "replay"],
 		limits: ["devices", "os6", "net"],
 		site: "https://emberpick.forjacorp.com",
-		github: "https://github.com/pwdbymoral/emberpick",
+		github: "https://github.com/vinimvarjao/emberpick",
 	},
 	canivety: {
 		what: ["webcam", "bluetooth", "system", "backup"],
 		how: ["modules", "off", "selftest"],
 		limits: ["tested", "flatpak", "webcam"],
 		site: "https://canivety.forjacorp.com",
-		github: "https://github.com/pwdbymoral/canivety",
+		github: "https://github.com/vinimvarjao/canivety",
 	},
 } as const;
 

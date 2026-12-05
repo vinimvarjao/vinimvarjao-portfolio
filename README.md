@@ -17,7 +17,7 @@
 | **Person** | Vinícius Varjão, Growth Engineer (software, paid media, automation, integrations) |
 | **Live site** | [vinimvarjao.forjacorp.com](https://vinimvarjao.forjacorp.com) ([English](https://vinimvarjao.forjacorp.com/en) · [Português](https://vinimvarjao.forjacorp.com/pt)) |
 | **Contact hub** | [/en/bio](https://vinimvarjao.forjacorp.com/en/bio) · [/pt/bio](https://vinimvarjao.forjacorp.com/pt/bio) |
-| **Profiles** | [LinkedIn](https://www.linkedin.com/in/vinimvarjao/) · [GitHub](https://github.com/pwdbymoral) · [Instagram](https://www.instagram.com/vinimvarjao/) · [X](https://x.com/vinimvarjao) |
+| **Profiles** | [LinkedIn](https://www.linkedin.com/in/vinimvarjao/) · [GitHub](https://github.com/vinimvarjao) · [Instagram](https://www.instagram.com/vinimvarjao/) · [X](https://x.com/vinimvarjao) |
 | **This repo** | React 19 + TypeScript + Vite, bilingual (pt-BR/en), TDD, WCAG 2.1 AA, Docker + Nginx |
 
 ## Who is Vinícius Varjão?
@@ -96,7 +96,7 @@ If the production domain changes, update `SITE_URL` in `src/seo.ts` and the stat
 ### Installation
 
 ```bash
-git clone https://github.com/pwdbymoral/vinimvarjao-portfolio.git
+git clone https://github.com/vinimvarjao/vinimvarjao-portfolio.git
 cd vinimvarjao-portfolio
 npm run setup
 ```
@@ -211,7 +211,7 @@ docker run -p 8080:80 portfolio
 
 - **Expertise**: Software Development, Paid Media, Automation, and Integrations.
 - **Positioning**: Growth Engineering that connects technology, acquisition, and business operations.
-- **GitHub**: [@pwdbymoral](https://github.com/pwdbymoral)
+- **GitHub**: [@vinimvarjao](https://github.com/vinimvarjao)
 - **LinkedIn**: [vinimvarjao](https://www.linkedin.com/in/vinimvarjao/)
 
 ---
