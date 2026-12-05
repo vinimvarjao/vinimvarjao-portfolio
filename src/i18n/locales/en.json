@@ -25,12 +25,6 @@
 		"cta_work": "Selected Work ↓",
 		"cta_contact": "Get in touch"
 	},
-	"stickers": {
-		"paid": "PAID MEDIA + CODE",
-		"automation": "AUTOMATION WITH n8n",
-		"tdd": "TEST-DRIVEN (TDD)",
-		"roas": "MEASURED IN ROAS"
-	},
 	"work": {
 		"title": "Selected Works",
 		"view_source": "View Source",
@@ -44,7 +38,7 @@
 	},
 	"resume": {
 		"title": "Career & Education",
-		"subtitle": "From a cloud engineering internship to leading a traffic team and building the software behind it.",
+		"subtitle": "From cloud engineering to growth strategies and tools that accelerate operations.",
 		"experience_title": "Professional Experience",
 		"education_title": "Education & Growth"
 	},
@@ -71,7 +65,7 @@
 		},
 		"central": {
 			"title": "Central Cria 6D",
-			"description": "Internal platform for a paid media agency: client operations, content production, and campaign analysis in one place. Co-built with a partner."
+			"description": "Internal platform for a marketing and sales agency: client operations, content production, and campaign analysis in one place. Co-built with a partner."
 		}
 	},
 	"education": {
@@ -94,14 +88,14 @@
 	},
 	"experience": {
 		"growth_lead": {
-			"period": "Aug 2025 — Present",
-			"narrative": "Leadership, Systems & Growth",
-			"company": "4GrowthBR",
-			"role": "Traffic Team Leader & Software Engineer",
-			"description": "Lead, train, and supervise junior traffic managers while designing software solutions that improve campaign execution, CRM integrations, reporting, client workflows, and operational efficiency."
+			"period": "May 2026 — Present",
+			"narrative": "Paid media, growth & internal tools",
+			"company": "Cria 6D Agency",
+			"role": "Paid Media Manager & Developer",
+			"description": "Apply growth and paid media strategies to agency clients, and build internal productivity tools with PWAs and AI to accelerate operations end to end."
 		},
 		"growth_dev": {
-			"period": "Sept 2024 — Aug 2025",
+			"period": "Sept 2024 — May 2026",
 			"narrative": "Marketing Performance & Automation",
 			"company": "4GrowthBR",
 			"role": "Traffic Manager & Software Developer",
@@ -122,17 +116,59 @@
 			"roas": {
 				"value": "23.41x",
 				"label": "ROAS, paid traffic + Instagram",
-				"context": "Enrollment-based business, Nov 2026: R$ 30,372 in sales on R$ 1,297 of Meta spend. Paid traffic alone: 19.76x."
+				"context": "Enrollment-based business · Nov 2026",
+				"facts": [
+					{
+						"value": "R$ 30,372",
+						"label": "in sales"
+					},
+					{
+						"value": "R$ 1,297",
+						"label": "spent on Meta"
+					},
+					{
+						"value": "19.76x",
+						"label": "paid traffic alone"
+					}
+				]
 			},
 			"followers": {
 				"value": "R$ 0.44",
 				"label": "cost per new follower",
-				"context": "Instagram profile, Oct 31 – Nov 29, 2026: 547 new followers on R$ 241.69 spent on a profile-visit campaign. Out of every 100 visits, 42 became followers, up from 30 the month before."
+				"context": "Instagram profile · Oct 31 – Nov 29, 2026",
+				"facts": [
+					{
+						"value": "547",
+						"label": "new followers"
+					},
+					{
+						"value": "R$ 241.69",
+						"label": "spent"
+					},
+					{
+						"value": "42 of 100",
+						"label": "visits became followers"
+					}
+				]
 			},
 			"estimate": {
 				"value": "26.6x",
 				"label": "estimated return on ad spend",
-				"context": "Internet provider, Nov 19 – Dec 2, 2026: 5 paid-traffic sales on R$ 1,052 of Meta spend. Estimated revenue of R$ 27,965 over the customer lifetime, R$ 4,539 of it in the first 12 months."
+				"context": "Internet provider · Nov 19 – Dec 2, 2026",
+				"facts": [
+					{
+						"value": "5",
+						"label": "paid-traffic sales"
+					},
+					{
+						"value": "R$ 1,052",
+						"label": "spent on Meta"
+					},
+					{
+						"value": "R$ 27,965",
+						"label": "estimated customer lifetime revenue"
+					}
+				]
 			}
 		},
 		"automation_title": "Automations I built (n8n)",
@@ -164,12 +200,12 @@
 	"central": {
 		"seo": {
 			"title": "Central Cria 6D: case study | Vinícius Varjão",
-			"description": "Case study of Central Cria 6D, an internal platform for a paid media agency (React, TypeScript, Supabase). Private repository."
+			"description": "Case study of Central Cria 6D, an internal platform for a marketing and sales agency (React, TypeScript, Supabase). Private repository."
 		},
 		"back": "Back to projects",
 		"eyebrow": "Case study",
 		"title": "Central Cria 6D",
-		"lead": "The platform a paid media agency uses to run clients, produce content, and read campaigns in one place. I build it with a partner, with the agency's approval.",
+		"lead": "The platform a marketing and sales agency uses to run clients, produce content, and read campaigns in one place. I build it with a partner, with the agency's approval.",
 		"facts_label": "Project summary",
 		"facts": {
 			"role": {
@@ -275,6 +311,14 @@
 			"body": "The code is private, but I walk people through the platform and the code in a short call.",
 			"button": "Request a walkthrough",
 			"message": "Hi Vinícius! I saw the Central Cria 6D case study and would like a walkthrough."
+		}
+	},
+	"opensource": {
+		"title": "Open source",
+		"intro": "My own public, open projects. Code on GitHub.",
+		"items": {
+			"emberpick": "Free, ad-free Fire TV launcher with recommendations and debloat. No root, everything reversible.",
+			"canivety": "Modular utility toolbox for Linux (GTK4): phone webcam, Bluetooth, DNS, power and backup."
 		}
 	}
 }

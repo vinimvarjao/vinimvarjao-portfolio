@@ -9,6 +9,8 @@ interface HeaderProps {
 	handleNavClick: (card: "exp" | "edu") => void;
 	/** Prefix for in-page anchors; set on pages other than the portfolio home. */
 	homePath?: string;
+	/** The home page is dark-only (Forja identity), so it has no theme toggle. */
+	showThemeToggle?: boolean;
 }
 
 export const Header = ({
@@ -18,6 +20,7 @@ export const Header = ({
 	setIsMobileMenuOpen,
 	handleNavClick,
 	homePath = "",
+	showThemeToggle = true,
 }: HeaderProps) => {
 	const { t, i18n } = useTranslation();
 	const navigate = useNavigate();
@@ -101,18 +104,20 @@ export const Header = ({
 							/>
 							<span className="btn-text">{lang === "en" ? "PT" : "EN"}</span>
 						</button>
-						<button
-							type="button"
-							onClick={toggleDarkMode}
-							className="btn"
-							style={{ padding: "0.5rem 1rem", fontSize: "0.80rem" }}
-							aria-label="Toggle Dark Mode"
-						>
-							{isDarkMode ? "☀️ " : "🌙 "}
-							<span className="btn-text">
-								{isDarkMode ? t("nav.light_mode") : t("nav.dark_mode")}
-							</span>
-						</button>
+						{showThemeToggle && (
+							<button
+								type="button"
+								onClick={toggleDarkMode}
+								className="btn"
+								style={{ padding: "0.5rem 1rem", fontSize: "0.80rem" }}
+								aria-label="Toggle Dark Mode"
+							>
+								{isDarkMode ? "☀️ " : "🌙 "}
+								<span className="btn-text">
+									{isDarkMode ? t("nav.light_mode") : t("nav.dark_mode")}
+								</span>
+							</button>
+						)}
 					</div>
 					<div className="nav-toggle-container">
 						<button

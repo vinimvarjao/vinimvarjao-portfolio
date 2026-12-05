@@ -82,6 +82,17 @@ describe("Portfolio Component", () => {
 		expect(within(automations).queryAllByRole("link")).toHaveLength(0);
 	});
 
+	it("links the open source projects to their landing pages", () => {
+		render(<Portfolio />);
+		const oss = within(screen.getByTestId("open-source"));
+		for (const name of ["Emberpick", "Canivety"]) {
+			expect(oss.getByRole("link", { name: new RegExp(name) })).toHaveAttribute(
+				"href",
+				`https://${name.toLowerCase()}.forjacorp.com`,
+			);
+		}
+	});
+
 	it("links every contact channel", () => {
 		render(<Portfolio />);
 		const contact = within(document.getElementById("contact") as HTMLElement);

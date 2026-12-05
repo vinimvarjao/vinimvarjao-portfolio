@@ -18,6 +18,7 @@ function RootLayout() {
 	});
 	const navigate = useNavigate();
 	const isBioPage = pathname === "/bio" || pathname.endsWith("/bio");
+	const isHome = /^\/(pt|en)\/?$/.test(pathname);
 	const lang = pathname.startsWith("/en") ? "en" : "pt";
 	// Pages under /:lang/projects/ sit outside the portfolio home.
 	const homePath = pathname.includes("/projects/") ? `/${lang}` : "";
@@ -69,7 +70,7 @@ function RootLayout() {
 
 	if (isBioPage) return <Outlet />;
 
-	return (
+	const page = (
 		<>
 			<Header
 				isDarkMode={isDarkMode}
@@ -78,6 +79,7 @@ function RootLayout() {
 				setIsMobileMenuOpen={setIsMobileMenuOpen}
 				handleNavClick={handleNavClick}
 				homePath={homePath}
+				showThemeToggle={!isHome}
 			/>
 			<Outlet />
 			<Footer handleNavClick={handleNavClick} homePath={homePath} />
@@ -93,4 +95,7 @@ function RootLayout() {
 			)}
 		</>
 	);
+
+	// Home uses the /bio surface (tokens, background, type); .home-page scopes its styles.
+	return isHome ? <div className="bio-page home-page">{page}</div> : page;
 }

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { contactLinks, isExternal } from "../contacts";
-import { SkillsMarquee, StatusBadge, Sticker } from "./Common";
+import { SkillsMarquee, StatusBadge } from "./Common";
 import { GitHubIcon } from "./Icons";
 
 const projects = [
@@ -26,6 +26,21 @@ const projects = [
 		category: "Event Management / PWA",
 		tags: ["React", "Node.js", "TypeScript", "Turborepo"],
 		repoUrl: "https://github.com/forjacorp/checkFacil",
+	},
+];
+
+const openSource = [
+	{
+		key: "emberpick",
+		name: "Emberpick",
+		url: "https://emberpick.forjacorp.com",
+		tags: ["Android", "Fire TV", "GPL-3.0"],
+	},
+	{
+		key: "canivety",
+		name: "Canivety",
+		url: "https://canivety.forjacorp.com",
+		tags: ["Python", "GTK4", "GPL-3.0"],
 	},
 ];
 
@@ -84,14 +99,21 @@ export const Portfolio = () => {
 	return (
 		<main>
 			<section className="hero">
-				<div className="container" style={{ textAlign: "left" }}>
+				<div className="container">
+					<div className="bio-photo-frame">
+						<img
+							className="bio-photo"
+							src="/bio-assets/vinicius.jpg"
+							alt="Vinícius Varjão"
+						/>
+					</div>
 					<StatusBadge />
 					<h1 className="hero-title">
 						{t("hero.title_1")} <br />
 						{t("hero.title_2")}
 					</h1>
 					<div className="hero-description">{t("hero.description")}</div>
-					<div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
+					<div className="hero-actions">
 						<a href="#work" className="btn btn-primary">
 							{t("hero.cta_work")}
 						</a>
@@ -99,34 +121,11 @@ export const Portfolio = () => {
 							{t("hero.cta_contact")}
 						</a>
 					</div>
-
-					<Sticker
-						text={t("stickers.paid")}
-						top="15%"
-						right="5%"
-						rotation="5deg"
-						className="sticker-1"
-					/>
-					<Sticker
-						text={t("stickers.automation")}
-						top="38%"
-						right="6%"
-						rotation="-8deg"
-						className="sticker-2"
-					/>
-					<Sticker
-						text={t("stickers.tdd")}
-						top="75%"
-						right="3%"
-						rotation="3deg"
-						className="sticker-3"
-					/>
-					<Sticker
-						text={t("stickers.roas")}
-						top="92%"
-						left="2%"
-						rotation="12deg"
-						className="sticker-4"
+					<img
+						className="home-decoration"
+						src="/bio-assets/brackets-gradient.svg"
+						alt=""
+						aria-hidden="true"
 					/>
 				</div>
 			</section>
@@ -149,7 +148,20 @@ export const Portfolio = () => {
 									<p className="stat-label">
 										{t(`growth.results.${key}.label`)}
 									</p>
-									<p>{t(`growth.results.${key}.context`)}</p>
+									<p className="stat-context">
+										{t(`growth.results.${key}.context`)}
+									</p>
+									<ul className="stat-facts">
+										{(
+											t(`growth.results.${key}.facts`, {
+												returnObjects: true,
+											}) as { value: string; label: string }[]
+										).map((fact) => (
+											<li key={fact.label}>
+												<strong>{fact.value}</strong> {fact.label}
+											</li>
+										))}
+									</ul>
 								</li>
 							))}
 						</ul>
@@ -167,7 +179,7 @@ export const Portfolio = () => {
 									<h4 className="card-title">
 										{t(`growth.automations.${item.key}.title`)}
 									</h4>
-									<p style={{ fontWeight: 600, marginBottom: "1.5rem" }}>
+									<p className="card-text">
 										{t(`growth.automations.${item.key}.description`)}
 									</p>
 									<div className="card-footer">
@@ -191,7 +203,7 @@ export const Portfolio = () => {
 									<h4 className="card-title">
 										{t(`projects.${project.titleKey}.title`)}
 									</h4>
-									<p style={{ fontWeight: 600, marginBottom: "1.5rem" }}>
+									<p className="card-text">
 										{t(`projects.${project.titleKey}.description`)}
 									</p>
 									<div className="card-footer">
@@ -201,12 +213,11 @@ export const Portfolio = () => {
 											</span>
 										))}
 									</div>
-									<div style={{ marginTop: "2rem" }}>
+									<div className="card-action">
 										{project.repoUrl ? (
 											<a
 												href={project.repoUrl}
 												className="btn"
-												style={{ padding: "0.5rem 1rem", fontSize: "0.9rem" }}
 												target="_blank"
 												rel="noopener noreferrer"
 											>
@@ -227,7 +238,6 @@ export const Portfolio = () => {
 													to="/$lang/projects/central-cria-6d"
 													params={{ lang }}
 													className="btn btn-primary"
-													style={{ padding: "0.5rem 1rem", fontSize: "0.9rem" }}
 												>
 													{t("work.view_case")}
 													<span className="sr-only">
@@ -243,15 +253,43 @@ export const Portfolio = () => {
 							))}
 						</div>
 					</div>
+
+					<div id="open-source" data-testid="open-source">
+						<h3>{t("opensource.title")}</h3>
+						<p className="section-intro">{t("opensource.intro")}</p>
+						<ul className="oss-list">
+							{openSource.map((item) => (
+								<li key={item.key}>
+									<a
+										href={item.url}
+										className="oss-name"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{item.name}
+										<span className="sr-only">
+											{t("work.github_sr", { title: item.name })}
+										</span>
+									</a>
+									<p>{t(`opensource.items.${item.key}`)}</p>
+									<div className="card-footer">
+										{item.tags.map((tag) => (
+											<span key={tag} className="tag">
+												{tag}
+											</span>
+										))}
+									</div>
+								</li>
+							))}
+						</ul>
+					</div>
 				</div>
 			</section>
 
 			<section id="resume" className="section resume-section">
 				<div className="container">
-					<h2 style={{ marginBottom: "1rem" }}>{t("resume.title")}</h2>
-					<p style={{ marginBottom: "3rem", fontWeight: 600 }}>
-						{t("resume.subtitle")}
-					</p>
+					<h2>{t("resume.title")}</h2>
+					<p className="resume-subtitle">{t("resume.subtitle")}</p>
 					<div className="stacked-cards-container">
 						<button
 							type="button"
@@ -265,27 +303,14 @@ export const Portfolio = () => {
 										<div className="timeline-date">
 											{t(`experience.${item.key}.period`)}
 										</div>
-										<div
-											className="card-category"
-											style={{ marginBottom: "0.5rem" }}
-										>
+										<div className="card-category">
 											{t(`experience.${item.key}.narrative`)}
 										</div>
-										<h3 style={{ marginBottom: "0.25rem" }}>
-											{t(`experience.${item.key}.company`)}
-										</h3>
-										<p
-											style={{
-												fontWeight: 800,
-												fontSize: "1.1rem",
-												marginBottom: "1rem",
-												textTransform: "uppercase",
-												color: "var(--accent-secondary)",
-											}}
-										>
+										<h3>{t(`experience.${item.key}.company`)}</h3>
+										<p className="timeline-role">
 											{t(`experience.${item.key}.role`)}
 										</p>
-										<p style={{ fontWeight: 600 }}>
+										<p className="timeline-text">
 											{t(`experience.${item.key}.description`)}
 										</p>
 									</div>
@@ -305,28 +330,15 @@ export const Portfolio = () => {
 										<div className="timeline-date">
 											{t(`education.${item.key}.period`)}
 										</div>
-										<div
-											className="card-category"
-											style={{ marginBottom: "0.5rem" }}
-										>
+										<div className="card-category">
 											{t(`education.${item.key}.narrative`)}
 										</div>
-										<h3 style={{ marginBottom: "0.25rem" }}>
-											{t(`education.${item.key}.institution`)}
-										</h3>
-										<p
-											style={{
-												fontWeight: 800,
-												fontSize: "1.1rem",
-												marginBottom: "1rem",
-												textTransform: "uppercase",
-												color: "var(--accent-secondary)",
-											}}
-										>
+										<h3>{t(`education.${item.key}.institution`)}</h3>
+										<p className="timeline-role">
 											{t(`education.${item.key}.degree`)} •{" "}
 											{t(`education.${item.key}.status`)}
 										</p>
-										<p style={{ fontWeight: 600 }}>
+										<p className="timeline-text">
 											{t(`education.${item.key}.description`)}
 										</p>
 									</div>
@@ -337,28 +349,11 @@ export const Portfolio = () => {
 				</div>
 			</section>
 
-			<section
-				id="about"
-				className="section"
-				style={{
-					background: "var(--accent-primary)",
-					borderTop: "var(--border-main)",
-				}}
-			>
+			<section id="about" className="section about-section">
 				<div className="container">
 					<h2>{t("about.title")}</h2>
-					<div
-						style={{
-							background: "var(--bg-primary)",
-							border: "var(--border-main)",
-							boxShadow: "var(--shadow-main)",
-							padding: "2rem",
-							maxWidth: "800px",
-						}}
-					>
-						<p style={{ fontSize: "1.5rem", fontWeight: 800, lineHeight: 1.2 }}>
-							{t("about.content")}
-						</p>
+					<div className="about-card">
+						<p className="about-text">{t("about.content")}</p>
 					</div>
 				</div>
 			</section>
@@ -378,11 +373,7 @@ export const Portfolio = () => {
 										rel: "noopener noreferrer",
 									})}
 								>
-									<Icon
-										aria-hidden="true"
-										title={label}
-										style={{ marginRight: "8px" }}
-									/>
+									<Icon aria-hidden="true" title={label} />
 									{label}
 									{isExternal(href) && (
 										<span className="sr-only"> {t("contact.sr_tab")}</span>

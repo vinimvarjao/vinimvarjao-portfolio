@@ -25,12 +25,6 @@
 		"cta_work": "Projetos Selecionados ↓",
 		"cta_contact": "Entrar em contato"
 	},
-	"stickers": {
-		"paid": "TRÁFEGO + CÓDIGO",
-		"automation": "AUTOMAÇÃO COM n8n",
-		"tdd": "TESTES PRIMEIRO (TDD)",
-		"roas": "MEDIDO EM ROAS"
-	},
 	"work": {
 		"title": "Projetos Selecionados",
 		"view_source": "Ver Código",
@@ -44,7 +38,7 @@
 	},
 	"resume": {
 		"title": "Carreira & Formação",
-		"subtitle": "Do estágio em engenharia de nuvem à liderança de um time de tráfego e ao software que o sustenta.",
+		"subtitle": "De engenharia de nuvem a estratégias de crescimento e ferramentas que aceleram a operação.",
 		"experience_title": "Experiência Profissional",
 		"education_title": "Educação & Crescimento"
 	},
@@ -71,7 +65,7 @@
 		},
 		"central": {
 			"title": "Central Cria 6D",
-			"description": "Plataforma interna de uma agência de tráfego pago: operação de clientes, produção de conteúdo e análise de campanhas em um só lugar. Co-desenvolvida com um sócio."
+			"description": "Plataforma interna de uma agência de marketing e vendas: operação de clientes, produção de conteúdo e análise de campanhas em um só lugar. Co-desenvolvida com um sócio."
 		}
 	},
 	"education": {
@@ -94,14 +88,14 @@
 	},
 	"experience": {
 		"growth_lead": {
-			"period": "Ago 2025 — Presente",
-			"narrative": "Liderança, Sistemas & Crescimento",
-			"company": "4GrowthBR",
-			"role": "Líder de Equipe de Tráfego & Engenheiro de Software",
-			"description": "Liderança, treinamento e supervisão de gestores de tráfego juniores, enquanto desenho soluções de software que melhoram a execução de campanhas, integrações de CRM, relatórios, fluxos de trabalho de clientes e eficiência operacional."
+			"period": "Mai 2026 — Presente",
+			"narrative": "Mídia paga, crescimento & ferramentas internas",
+			"company": "Agência Cria 6D",
+			"role": "Gestor de tráfego & desenvolvedor",
+			"description": "Aplico estratégias de crescimento e mídia paga aos clientes da agência e desenvolvo ferramentas internas de produtividade com PWA e IA, acelerando a operação de ponta a ponta."
 		},
 		"growth_dev": {
-			"period": "Set 2024 — Ago 2025",
+			"period": "Set 2024 — Mai 2026",
 			"narrative": "Performance de Marketing & Automação",
 			"company": "4GrowthBR",
 			"role": "Gestor de Tráfego & Desenvolvedor de Software",
@@ -122,17 +116,59 @@
 			"roas": {
 				"value": "23,41x",
 				"label": "ROAS, tráfego pago + Instagram",
-				"context": "Negócio com matrículas, nov/2026: R$ 30.372 em vendas com R$ 1.297 investidos no Meta. Só tráfego pago: 19,76x."
+				"context": "Negócio com matrículas · nov/2026",
+				"facts": [
+					{
+						"value": "R$ 30.372",
+						"label": "em vendas"
+					},
+					{
+						"value": "R$ 1.297",
+						"label": "investidos no Meta"
+					},
+					{
+						"value": "19,76x",
+						"label": "só com tráfego pago"
+					}
+				]
 			},
 			"followers": {
 				"value": "R$ 0,44",
 				"label": "custo por novo seguidor",
-				"context": "Perfil de Instagram, 31/10 a 29/11/2026: 547 novos seguidores com R$ 241,69 investidos em campanha de visita ao perfil. A cada 100 visitas, 42 viravam seguidores, contra 30 no mês anterior."
+				"context": "Perfil de Instagram · 31/10 a 29/11/2026",
+				"facts": [
+					{
+						"value": "547",
+						"label": "novos seguidores"
+					},
+					{
+						"value": "R$ 241,69",
+						"label": "investidos"
+					},
+					{
+						"value": "42 de 100",
+						"label": "visitas viraram seguidores"
+					}
+				]
 			},
 			"estimate": {
 				"value": "26,6x",
 				"label": "retorno estimado sobre o investimento",
-				"context": "Provedor de internet, 19/11 a 02/12/2026: 5 vendas de tráfego pago com R$ 1.052 investidos no Meta. Faturamento estimado de R$ 27.965 ao longo da vida do cliente, sendo R$ 4.539 nos primeiros 12 meses."
+				"context": "Provedor de internet · 19/11 a 02/12/2026",
+				"facts": [
+					{
+						"value": "5",
+						"label": "vendas de tráfego pago"
+					},
+					{
+						"value": "R$ 1.052",
+						"label": "investidos no Meta"
+					},
+					{
+						"value": "R$ 27.965",
+						"label": "faturamento estimado na vida do cliente"
+					}
+				]
 			}
 		},
 		"automation_title": "Automações que construí (n8n)",
@@ -164,12 +200,12 @@
 	"central": {
 		"seo": {
 			"title": "Central Cria 6D: estudo de caso | Vinícius Varjão",
-			"description": "Estudo de caso da Central Cria 6D, plataforma interna de uma agência de tráfego pago (React, TypeScript, Supabase). Repositório privado."
+			"description": "Estudo de caso da Central Cria 6D, plataforma interna de uma agência de marketing e vendas (React, TypeScript, Supabase). Repositório privado."
 		},
 		"back": "Voltar aos projetos",
 		"eyebrow": "Estudo de caso",
 		"title": "Central Cria 6D",
-		"lead": "A plataforma que uma agência de tráfego pago usa para operar clientes, produzir conteúdo e ler campanhas em um só lugar. Construo em parceria com um sócio, com o aval da agência.",
+		"lead": "A plataforma que uma agência de marketing e vendas usa para operar clientes, produzir conteúdo e ler campanhas em um só lugar. Construo em parceria com um sócio, com o aval da agência.",
 		"facts_label": "Resumo do projeto",
 		"facts": {
 			"role": {
@@ -275,6 +311,14 @@
 			"body": "O código é privado, mas eu apresento a plataforma e o código em uma call curta.",
 			"button": "Pedir um walkthrough",
 			"message": "Oi, Vinícius! Vi o estudo de caso da Central Cria 6D e queria um walkthrough."
+		}
+	},
+	"opensource": {
+		"title": "Open source",
+		"intro": "Projetos meus, públicos e abertos. Código no GitHub.",
+		"items": {
+			"emberpick": "Launcher gratuito para Fire TV, sem anúncios, com recomendações e debloat. Sem root, tudo reversível.",
+			"canivety": "Caixa de ferramentas modular para Linux (GTK4): webcam do celular, Bluetooth, DNS, energia e backup."
 		}
 	}
 }

@@ -331,6 +331,68 @@ h3 {
 	text-transform: uppercase;
 }
 
+.stat-context {
+	font-size: 0.8rem;
+	opacity: 0.75;
+	margin-bottom: 0.75rem;
+}
+
+.stat-facts {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	border-top: 3px solid #000000;
+}
+
+.stat-facts li {
+	padding: 0.45rem 0;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+	font-size: 0.95rem;
+}
+
+.stat-facts strong {
+	font-weight: 900;
+	margin-right: 0.35rem;
+}
+
+.oss-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	border-top: var(--border-main);
+}
+
+.oss-list li {
+	display: grid;
+	grid-template-columns: 10rem 1fr auto;
+	gap: 0.5rem 1.5rem;
+	align-items: center;
+	padding: 1rem 0;
+	border-bottom: var(--border-main);
+}
+
+.oss-list p {
+	font-weight: 600;
+	margin: 0;
+}
+
+.oss-list .card-footer {
+	margin: 0;
+}
+
+.oss-name {
+	font-weight: 900;
+	font-size: 1.25rem;
+	text-transform: uppercase;
+	color: inherit;
+}
+
+@media (max-width: 768px) {
+	.oss-list li {
+		grid-template-columns: 1fr;
+	}
+}
+
 /* Buttons */
 .btn {
 	display: inline-flex;
@@ -677,26 +739,6 @@ h3 {
 	display: block;
 }
 
-/* Stickers */
-.sticker {
-	position: absolute;
-	top: var(--top, auto);
-	left: var(--left, auto);
-	right: var(--right, auto);
-	padding: 0.75rem 1.5rem;
-	background: var(--accent-primary);
-	color: var(--text-primary);
-	border: var(--border-main);
-	box-shadow: 0.25rem 0.25rem 0px 0px var(--text-primary);
-	font-weight: 900;
-	text-transform: uppercase;
-	z-index: 5;
-	pointer-events: none;
-	font-size: 0.875rem;
-	transform: rotate(var(--rotation, -3deg));
-	white-space: nowrap;
-}
-
 @media (max-width: 768px) {
 	.header {
 		height: auto;
@@ -780,28 +822,6 @@ h3 {
 		justify-content: center;
 	}
 
-	/* Sticker Mobile Optimization */
-	.sticker {
-		font-size: 0.65rem;
-		padding: 0.4rem 0.8rem;
-	}
-	/* In flow, below the buttons: absolute stickers cover the title on narrow screens. */
-	.hero .sticker-1,
-	.hero .sticker-4 {
-		position: static;
-		display: inline-block;
-		margin: 2rem 0.75rem 0.5rem 0;
-	}
-	.hero .sticker-1 {
-		--rotation: -3deg;
-	}
-	.hero .sticker-4 {
-		--rotation: 3deg;
-	}
-	.sticker-2,
-	.sticker-3 {
-		display: none;
-	}
 	.footer-socials {
 		margin-top: 1rem;
 		margin-bottom: 1.5rem;
@@ -1535,6 +1555,713 @@ h3 {
 			opacity: 1;
 			transform: translateY(0);
 		}
+	}
+}
+
+/* ------------------------
+   Home page (/pt, /en)
+   Runs on the /bio surface: the wrapper carries .bio-page, so the --bio-* tokens,
+   background, focus ring and heading type come from the bio block above.
+   Every rule here is scoped to .home-page; the case study keeps its own styles.
+   ------------------------ */
+body:has(.home-page) {
+	background-color: #250a2b;
+}
+
+.home-page {
+	overflow: visible;
+	overflow-x: clip;
+	min-height: 100dvh;
+}
+
+.home-page .container {
+	max-width: 60rem;
+	padding: 0 1.15rem;
+}
+
+.home-page .footer-copy {
+	margin: 0 0 1.5rem;
+	font-weight: 400;
+	text-transform: none;
+}
+
+.home-page .footer-brand {
+	display: flex;
+	justify-content: center;
+}
+
+.home-page .footer-brand img {
+	width: 7rem;
+	height: auto;
+	opacity: 0.82;
+}
+
+.footer-brand {
+	display: none;
+}
+
+@media (min-width: 680px) {
+	.home-page .container {
+		padding: 0 2rem;
+	}
+}
+
+/* Header */
+.home-page .header {
+	height: auto;
+	padding: 1.1rem 0;
+	border-bottom: 1px solid var(--bio-line);
+	background: rgba(37, 10, 43, 0.84);
+	backdrop-filter: blur(12px);
+}
+
+.home-page .brand {
+	color: var(--bio-white);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+
+.home-page .nav-links {
+	gap: 1.25rem;
+}
+
+.home-page .nav-link {
+	padding: 0.4rem 0.5rem;
+	border: 1px solid transparent;
+	background: none;
+	color: var(--bio-muted);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+
+.home-page .nav-link:hover,
+.home-page .nav-link:focus-visible {
+	border-color: var(--bio-line);
+	background: none;
+	color: var(--bio-yellow);
+}
+
+.home-page .mobile-menu-btn {
+	color: var(--bio-white);
+}
+
+.home-page .header .btn {
+	padding: 0.55rem 0.95rem;
+	border: 1px solid var(--bio-line);
+	border-radius: 999px;
+	background: rgba(240, 240, 240, 0.04);
+	box-shadow: none;
+	color: var(--bio-white);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: none;
+}
+
+.home-page .header .btn:hover,
+.home-page .header .btn:focus-visible {
+	border-color: var(--bio-orange);
+	background: rgba(234, 106, 19, 0.12);
+	color: var(--bio-yellow);
+	transform: none;
+	box-shadow: none;
+}
+
+@media (max-width: 768px) {
+	.home-page .header .nav-links {
+		border-top: 1px solid var(--bio-line);
+	}
+}
+
+/* Buttons */
+.home-page .btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.85rem 1.35rem;
+	border: 1px solid var(--bio-line);
+	border-radius: 999px;
+	background: rgba(240, 240, 240, 0.04);
+	box-shadow: none;
+	color: var(--bio-white);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-transform: none;
+	transition:
+		background 160ms ease,
+		border-color 160ms ease,
+		color 160ms ease;
+}
+
+.home-page .btn:hover,
+.home-page .btn:focus-visible {
+	border-color: var(--bio-orange);
+	background: rgba(234, 106, 19, 0.12);
+	color: var(--bio-yellow);
+	transform: none;
+	box-shadow: none;
+}
+
+.home-page .btn.btn-primary {
+	border-color: var(--bio-orange);
+	background: var(--bio-orange);
+	color: var(--bio-purple);
+}
+
+.home-page .btn.btn-primary:hover,
+.home-page .btn.btn-primary:focus-visible {
+	border-color: var(--bio-yellow);
+	background: var(--bio-yellow);
+	color: var(--bio-purple);
+}
+
+/* Hero */
+.home-page .hero {
+	padding: 3.5rem 0 4rem;
+	border-bottom: 0;
+	background: none;
+}
+
+.home-page .hero .container {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	text-align: left;
+}
+
+.home-page .home-decoration {
+	position: absolute;
+	top: 1rem;
+	right: -7rem;
+	z-index: -1;
+	width: 20rem;
+	opacity: 0.12;
+	transform: rotate(12deg);
+	pointer-events: none;
+	user-select: none;
+}
+
+.home-page .hero-title {
+	margin: 0 0 1.5rem;
+}
+
+.home-page .hero-description {
+	max-width: 44rem;
+	margin: 0 0 2rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: rgba(240, 240, 240, 0.86);
+	font-size: clamp(1.05rem, 4.4vw, 1.4rem);
+	font-weight: 400;
+	line-height: 1.48;
+}
+
+.home-page .hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.home-page .status-badge {
+	gap: 0.65rem;
+	margin-bottom: 1.5rem;
+	padding: 0.45rem 0.9rem;
+	border: 1px solid var(--bio-line);
+	border-radius: 999px;
+	background: rgba(37, 10, 43, 0.62);
+	color: var(--bio-muted);
+	font-family: "Roboto Bio", system-ui, sans-serif;
+	font-size: 0.83rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.home-page .status-dot {
+	width: 0.55rem;
+	height: 0.55rem;
+	border: 0;
+	background: var(--bio-yellow);
+	box-shadow: 0 0 0 5px rgba(255, 227, 164, 0.14);
+	animation: none;
+}
+
+/* Sections and type */
+.home-page .section {
+	padding: 5rem 0;
+	border-top: 1px solid var(--bio-line);
+	scroll-margin-top: 5rem;
+}
+
+.home-page .resume-section,
+.home-page .about-section {
+	background: none;
+}
+
+.home-page h2 {
+	display: block;
+	margin: 0 0 2rem;
+	border: 0;
+	font-size: clamp(2rem, 8vw, 3.6rem);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.035em;
+}
+
+.home-page h3 {
+	margin: 0 0 0.75rem;
+	font-size: 1.55rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	text-transform: none;
+}
+
+.home-page #work h3 {
+	margin-top: 3.5rem;
+}
+
+.home-page h4 {
+	margin: 0 0 1rem;
+	color: var(--bio-white);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1.35rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	text-transform: none;
+}
+
+.home-page .section-intro {
+	max-width: 44rem;
+	margin: 0 0 2rem;
+	color: var(--bio-muted);
+	font-size: 1rem;
+	font-weight: 400;
+}
+
+/* Results */
+.home-page .stats-grid {
+	gap: 1rem;
+}
+
+.home-page .stat-card {
+	padding: 1.5rem;
+	border: 1px solid var(--bio-line);
+	border-radius: 1.4rem;
+	background:
+		linear-gradient(145deg, rgba(240, 240, 240, 0.06), transparent 55%),
+		var(--bio-card);
+	box-shadow: none;
+	color: var(--bio-white);
+	font-weight: 400;
+}
+
+.home-page .stat-value {
+	color: var(--bio-orange);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: clamp(2.6rem, 8vw, 3.6rem);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.045em;
+	font-variant-numeric: tabular-nums;
+}
+
+.home-page .stat-label {
+	margin: 0.6rem 0 0.75rem;
+	color: var(--bio-white);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1.15rem;
+	font-weight: 600;
+	text-transform: none;
+}
+
+.home-page .stat-context {
+	margin-bottom: 1rem;
+	color: var(--bio-muted);
+	font-size: 0.85rem;
+	opacity: 1;
+}
+
+.home-page .stat-facts {
+	border-top: 1px solid var(--bio-line);
+}
+
+.home-page .stat-facts li {
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--bio-line);
+	color: rgba(240, 240, 240, 0.86);
+	font-size: 0.92rem;
+}
+
+.home-page .stat-facts strong {
+	margin-right: 0.35rem;
+	color: var(--bio-yellow);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-weight: 600;
+}
+
+/* Cards, tags and projects */
+.home-page .grid {
+	gap: 1.25rem;
+}
+
+.home-page .card {
+	padding: 1.5rem;
+	border: 1px solid var(--bio-line);
+	border-radius: 1.4rem;
+	background:
+		linear-gradient(145deg, rgba(240, 240, 240, 0.06), transparent 55%),
+		var(--bio-card);
+	box-shadow: none;
+	color: var(--bio-white);
+}
+
+.home-page .card:hover {
+	transform: none;
+	border-color: rgba(234, 106, 19, 0.55);
+	box-shadow: none;
+}
+
+.home-page .card-category {
+	align-self: flex-start;
+	margin-bottom: 0.9rem;
+	padding: 0;
+	background: none;
+	color: var(--bio-yellow);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.home-page .card-text {
+	margin-bottom: 1.5rem;
+	color: rgba(240, 240, 240, 0.86);
+	font-weight: 400;
+}
+
+.home-page .card-footer {
+	gap: 0.45rem;
+	padding-top: 1.25rem;
+}
+
+.home-page .tag {
+	padding: 0.38rem 0.65rem;
+	border: 1px solid rgba(234, 106, 19, 0.3);
+	border-radius: 999px;
+	background: rgba(234, 106, 19, 0.08);
+	color: var(--bio-yellow);
+	font-family: "Roboto Bio", system-ui, sans-serif;
+	font-size: 0.72rem;
+	font-weight: 400;
+}
+
+.home-page .card-action {
+	display: flex;
+	align-items: center;
+	margin-top: auto;
+	padding-top: 1.5rem;
+}
+
+.home-page #code-projects .card-action .private-badge {
+	display: none;
+}
+
+.home-page .card-action .btn {
+	padding: 0.55rem 1rem;
+	font-size: 0.9rem;
+}
+
+.home-page .private-badge {
+	margin-bottom: 0.9rem;
+	padding: 0.3rem 0.75rem;
+	border: 1px solid rgba(255, 227, 164, 0.4);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--bio-yellow);
+	font-family: "Roboto Bio", system-ui, sans-serif;
+	font-size: 0.75rem;
+	font-weight: 400;
+	text-transform: none;
+}
+
+.home-page .oss-list {
+	border-top: 1px solid var(--bio-line);
+}
+
+.home-page .oss-list li {
+	padding: 1.25rem 0;
+	border-bottom: 1px solid var(--bio-line);
+}
+
+.home-page .oss-list p {
+	color: var(--bio-muted);
+	font-weight: 400;
+}
+
+.home-page .oss-name {
+	color: var(--bio-white);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1.35rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	text-transform: none;
+}
+
+.home-page .oss-name:hover,
+.home-page .oss-name:focus-visible {
+	color: var(--bio-orange);
+}
+
+/* Skills marquee */
+.home-page .marquee-container {
+	padding: 1.1rem 0;
+	border-top: 1px solid var(--bio-line);
+	border-bottom: 1px solid var(--bio-line);
+	background: rgba(37, 10, 43, 0.5);
+}
+
+.home-page .marquee-item {
+	color: var(--bio-muted);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1.15rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.home-page .marquee-item::after {
+	color: var(--bio-orange);
+}
+
+/* Experience and education */
+.home-page .resume-subtitle {
+	margin-bottom: 3rem;
+	color: var(--bio-muted);
+	font-weight: 400;
+}
+
+.home-page .stacked-cards-container {
+	margin-top: 2.5rem;
+	gap: 1.5rem;
+}
+
+.home-page .section-card {
+	padding: 2rem;
+	border: 1px solid var(--bio-line);
+	border-radius: 1.6rem;
+	background:
+		linear-gradient(145deg, rgba(240, 240, 240, 0.06), transparent 55%),
+		var(--bio-card);
+	box-shadow: none;
+	color: var(--bio-white);
+	transition:
+		border-color 160ms ease,
+		transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.home-page .section-card:hover,
+.home-page .section-card:focus-visible {
+	background:
+		linear-gradient(145deg, rgba(240, 240, 240, 0.06), transparent 55%),
+		var(--bio-card);
+	color: var(--bio-white);
+}
+
+.home-page .section-card:hover {
+	border-color: rgba(234, 106, 19, 0.55);
+	transform: none;
+}
+
+.home-page .section-card:focus-visible {
+	outline: 3px solid var(--bio-orange);
+	outline-offset: 4px;
+}
+
+.home-page .card-heading {
+	display: block;
+	margin: 0 0 1.5rem;
+	padding-bottom: 0;
+	border-bottom: 0;
+	font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.home-page .timeline {
+	gap: 1.5rem;
+}
+
+.home-page .timeline-item {
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--bio-line);
+}
+
+.home-page .timeline-item h3 {
+	margin-bottom: 0.25rem;
+	font-size: 1.35rem;
+}
+
+.home-page .timeline-item .card-category {
+	margin-bottom: 0.5rem;
+}
+
+.home-page .timeline-date {
+	margin-bottom: 0.6rem;
+	color: var(--bio-yellow);
+	font-family: "Roboto Bio", system-ui, sans-serif;
+	font-size: 0.8rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+}
+
+.home-page .timeline-role {
+	margin-bottom: 1rem;
+	color: var(--bio-orange);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1.05rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.home-page .timeline-text {
+	color: rgba(240, 240, 240, 0.86);
+	font-weight: 400;
+}
+
+/* About */
+.home-page .about-card {
+	max-width: 50rem;
+	padding: 2rem;
+	border: 1px solid var(--bio-line);
+	border-radius: 1.6rem;
+	background:
+		linear-gradient(145deg, rgba(240, 240, 240, 0.06), transparent 55%),
+		var(--bio-card);
+}
+
+.home-page .about-text {
+	color: var(--bio-white);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: clamp(1.35rem, 3vw, 1.75rem);
+	font-weight: 400;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+
+/* Contact */
+.home-page #contact .grid {
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: 0.75rem;
+}
+
+.home-page #contact .btn {
+	justify-content: flex-start;
+	padding: 0.95rem 1.1rem;
+	border-radius: 1rem;
+	font-size: 0.98rem;
+}
+
+/* Footer */
+.home-page .footer {
+	padding: 3rem 0 max(2rem, env(safe-area-inset-bottom));
+	border-top: 1px solid var(--bio-line);
+	background: none;
+	color: var(--bio-muted);
+	font-family: "Roboto Bio", system-ui, sans-serif;
+	font-size: 0.8rem;
+}
+
+.home-page .footer .nav-links {
+	margin-bottom: 1.5rem;
+}
+
+.home-page .footer .nav-link {
+	color: var(--bio-white);
+}
+
+.home-page .footer .nav-link:hover,
+.home-page .footer .nav-link:focus-visible {
+	border-color: var(--bio-line);
+	background: none;
+	color: var(--bio-yellow);
+}
+
+.home-page .footer-socials {
+	gap: 1rem 1.5rem;
+	margin: 0 0 2rem;
+}
+
+/* Scroll to top */
+.home-page .scroll-to-top {
+	right: 1.25rem;
+	bottom: 1.25rem;
+	width: 3rem;
+	height: 3rem;
+	border: 1px solid var(--bio-orange);
+	border-radius: 50%;
+	background: var(--bio-orange);
+	box-shadow: none;
+	color: var(--bio-purple);
+	font-family: "Host Grotesk", system-ui, sans-serif;
+	font-size: 1.25rem;
+	font-weight: 600;
+}
+
+.home-page .scroll-to-top:hover {
+	background: var(--bio-yellow);
+	box-shadow: none;
+	transform: none;
+}
+
+/* The resume cards contain long timelines, so keep them in normal document flow. */
+@media (min-width: 1024px) {
+	.home-page .stacked-cards-container {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+		gap: 1.5rem;
+		min-height: 0;
+	}
+
+	.home-page .section-card {
+		position: static;
+		width: auto;
+		max-width: none;
+		transform: none;
+		background:
+			linear-gradient(145deg, rgba(240, 240, 240, 0.06), transparent 55%),
+			var(--bio-card);
+		color: var(--bio-white);
+	}
+
+	.home-page .section-card.is-active {
+		border-color: var(--bio-orange);
+		box-shadow: none;
+	}
+
+	.home-page .section-card:not(.is-active) {
+		filter: none;
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-page *,
+	.home-page *::before,
+	.home-page *::after {
+		animation: none !important;
+		transition: none !important;
 	}
 }
 

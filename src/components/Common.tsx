@@ -1,37 +1,5 @@
 import { useTranslation } from "react-i18next";
 
-interface StickerProps {
-	text: string;
-	top?: string;
-	left?: string;
-	right?: string;
-	rotation?: string;
-	className?: string;
-}
-
-export const Sticker = ({
-	text,
-	top,
-	left,
-	right,
-	rotation,
-	className,
-}: StickerProps) => (
-	<div
-		className={`sticker ${className || ""}`}
-		style={
-			{
-				"--top": top,
-				"--left": left,
-				"--right": right,
-				"--rotation": rotation,
-			} as React.CSSProperties
-		}
-	>
-		{text}
-	</div>
-);
-
 export const SkillsMarquee = ({ skills }: { skills: string[] }) => {
 	const skillsWithId = [
 		...skills.map((s) => ({ name: s, id: `1-${s}` })),

@@ -71,9 +71,10 @@ export const Footer = ({ handleNavClick, homePath = "" }: FooterProps) => {
 						),
 					)}
 				</div>
-				<p style={{ fontWeight: 800, textTransform: "uppercase" }}>
-					{t("footer.copy")}
-				</p>
+				<p className="footer-copy">{t("footer.copy")}</p>
+				<div className="footer-brand">
+					<img src="/bio-assets/forjacorp-logo.svg" alt="ForjaCorp" />
+				</div>
 			</div>
 		</footer>
 	);
