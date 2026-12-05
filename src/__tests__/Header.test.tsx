@@ -21,7 +21,9 @@ describe("Header language switch", () => {
 		);
 
 		const button = screen.getByRole("button", { name: "Change Language" });
-		expect(button.querySelector('img[src="/flags/us.svg"]')).toBeInTheDocument();
+		expect(
+			button.querySelector('img[src="/flags/us.svg"]'),
+		).toBeInTheDocument();
 		expect(button).not.toHaveTextContent("🇺🇸");
 	});
 });
