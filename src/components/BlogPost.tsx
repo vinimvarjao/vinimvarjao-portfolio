@@ -31,6 +31,13 @@ export const BlogPost = ({ lang }: { lang: "pt" | "en" }) => {
 					</p>
 				</header>
 
+				<section aria-labelledby="post-why" className="case-section">
+					<h2 id="post-why">{t("blog.why")}</h2>
+					{post.why.map((p) => (
+						<p key={p}>{p}</p>
+					))}
+				</section>
+
 				<section aria-labelledby="post-setup" className="case-section">
 					<h2 id="post-setup">{t("blog.setup")}</h2>
 					<ol className="post-steps">

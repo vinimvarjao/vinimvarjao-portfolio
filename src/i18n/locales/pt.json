@@ -487,12 +487,17 @@
 		"back": "Voltar ao início",
 		"eyebrow": "Blog",
 		"published": "Publicado em",
+		"why": "Por que montei isso",
 		"setup": "Instale em 7 passos",
 		"faq": "Perguntas e respostas",
 		"links": "Para ir além",
 		"repo": "Código no GitHub"
 	},
 	"post_issues": {
+		"why": [
+			"Tenho muita dificuldade de lembrar do que preciso fazer. Também me incomoda juntar quatro, cinco, seis plataformas integradas para chegar ao que uma coisa simples resolveria. Meus repositórios já estão no GitHub, então não preciso de Linear, de cadastro manual no Notion nem de Atlassian: a própria issue serve. E ela é usada por agentes, que chegam nela pelo gh ou por MCP. Na hora em que lembro de algo, peço para um agente criar a issue.",
+			"Aí sincronizo com o meu Notion, onde já organizo a minha vida pessoal. Num sábado às 14h, com tempo livre, abro o Notion e vejo as próximas issues: as que outra pessoa colocou para mim e as que eu mesmo criei para não esquecer. Tenho projetos com muitas ideias de implementação que ficavam só na cabeça, e a minha esquece rápido. Agora elas ficam cadastradas e eu acompanho tudo num lugar só."
+		],
 		"seo": {
 			"title": "Issues do GitHub no Notion com n8n | Vinícius Varjão",
 			"description": "Fluxo n8n gratuito e open source que espelha suas issues do GitHub num database do Notion a cada 15 minutos, com upsert, coluna Minha e andamento só seu."

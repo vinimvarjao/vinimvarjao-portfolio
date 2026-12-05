@@ -487,12 +487,17 @@
 		"back": "Back to home",
 		"eyebrow": "Blog",
 		"published": "Published",
+		"why": "Why I built this",
 		"setup": "Set it up in 7 steps",
 		"faq": "Questions and answers",
 		"links": "Go further",
 		"repo": "Source on GitHub"
 	},
 	"post_issues": {
+		"why": [
+			"I have a hard time remembering what I need to do. It also bothers me to stitch together four, five, six integrated platforms to get what one simple thing could do. My repositories are already on GitHub, so I don't need Linear, manual entry in Notion, or Atlassian: the issue itself is enough. Agents use it too, through gh or MCP. The moment I remember something, I ask an agent to create the issue.",
+			"Then I sync it to my Notion, where I already organize my personal life. On a Saturday at 2 pm, with some free time, I open Notion and see the next issues: the ones someone else assigned to me and the ones I created so I wouldn't forget. I have projects with plenty of implementation ideas that used to live only in my head, and my head forgets fast. Now they are logged and I follow everything in one place."
+		],
 		"seo": {
 			"title": "GitHub issues to Notion with n8n | Vinícius Varjão",
 			"description": "Free, open-source n8n workflow that mirrors your GitHub issues into a Notion database every 15 minutes, with upsert, a Mine column and your own progress column."

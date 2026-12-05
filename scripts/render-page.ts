@@ -160,6 +160,8 @@ const post = (lang: Lang) => {
 	const copy = locales[lang].post_issues;
 	return `<h1>${esc(copy.title)}</h1>
 <p>${esc(copy.answer)}</p>
+<h2>${esc(t(lang, "blog.why"))}</h2>
+${copy.why.map((p) => `<p>${esc(p)}</p>`).join("\n")}
 <h2>${esc(t(lang, "blog.setup"))}</h2>
 <ol>${copy.steps.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(s.text)}</li>`).join("")}</ol>
 <h2>${esc(t(lang, "blog.faq"))}</h2>

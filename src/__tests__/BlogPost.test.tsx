@@ -33,6 +33,14 @@ describe("BlogPost", () => {
 		expect(document.title).toContain("Notion");
 	});
 
+	it("tells in first person why it was built", () => {
+		render(<BlogPost lang="en" />);
+		expect(
+			screen.getByRole("heading", { level: 2, name: /Why I built/ }),
+		).toBeInTheDocument();
+		expect(screen.getByText(/Saturday at 2 pm/)).toBeInTheDocument();
+	});
+
 	it("renders in Portuguese with the page language set", () => {
 		render(<BlogPost lang="pt" />);
 		expect(

@@ -68,6 +68,9 @@ describe("renderPage", () => {
 			);
 			expect(html).toContain("github.com/vinimvarjao/github-issues-to-notion");
 			expect(html).toMatch(
+				/<noscript>[\s\S]*<h2>[^<]*(Why I built|Por que montei)/,
+			);
+			expect(html).toMatch(
 				/<noscript>[\s\S]*<h1>[\s\S]*<h3>[\s\S]*<\/noscript>/,
 			);
 		}
