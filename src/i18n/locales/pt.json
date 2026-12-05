@@ -316,6 +316,7 @@
 	"opensource": {
 		"title": "Open source",
 		"intro": "Projetos meus, públicos e abertos. Código no GitHub.",
+		"compare": "Comparação honesta com alternativas →",
 		"items": {
 			"emberpick": "Launcher gratuito para Fire TV, sem anúncios, com recomendações e debloat. Sem root, tudo reversível.",
 			"canivety": "Caixa de ferramentas modular para Linux (GTK4): webcam do celular, Bluetooth, DNS, energia e backup."

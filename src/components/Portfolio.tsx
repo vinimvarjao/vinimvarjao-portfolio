@@ -34,12 +34,14 @@ const openSource = [
 		key: "emberpick",
 		name: "Emberpick",
 		url: "https://emberpick.forjacorp.com",
+		compare: { en: "/compare/", pt: "/pt-br/comparar/" },
 		tags: ["Android", "Fire TV", "GPL-3.0"],
 	},
 	{
 		key: "canivety",
 		name: "Canivety",
 		url: "https://canivety.forjacorp.com",
+		compare: { en: "/compare/", pt: "/pt-br/comparar/" },
 		tags: ["Python", "GTK4", "GPL-3.0"],
 	},
 ];
@@ -262,6 +264,7 @@ export const Portfolio = () => {
 								<li key={item.key}>
 									<a
 										href={item.url}
+										id={`oss-${item.key}`}
 										className="oss-name"
 										target="_blank"
 										rel="noopener noreferrer"
@@ -272,6 +275,15 @@ export const Portfolio = () => {
 										</span>
 									</a>
 									<p>{t(`opensource.items.${item.key}`)}</p>
+									<a
+										href={`${item.url}${item.compare[lang]}`}
+										className="oss-compare"
+										aria-describedby={`oss-${item.key}`}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{t("opensource.compare")}
+									</a>
 									<div className="card-footer">
 										{item.tags.map((tag) => (
 											<span key={tag} className="tag">

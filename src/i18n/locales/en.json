@@ -316,6 +316,7 @@
 	"opensource": {
 		"title": "Open source",
 		"intro": "My own public, open projects. Code on GitHub.",
+		"compare": "Honest comparison with alternatives →",
 		"items": {
 			"emberpick": "Free, ad-free Fire TV launcher with recommendations and debloat. No root, everything reversible.",
 			"canivety": "Modular utility toolbox for Linux (GTK4): phone webcam, Bluetooth, DNS, power and backup."

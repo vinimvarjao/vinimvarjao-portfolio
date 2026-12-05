@@ -380,6 +380,15 @@ h3 {
 	margin: 0;
 }
 
+.oss-compare {
+	display: inline-block;
+	margin-top: 0.4rem;
+	font-size: 0.9rem;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	color: inherit;
+}
+
 .oss-name {
 	font-weight: 900;
 	font-size: 1.25rem;
