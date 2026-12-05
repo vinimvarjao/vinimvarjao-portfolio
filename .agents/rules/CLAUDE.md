@@ -82,6 +82,7 @@ This project follows a strict **Test-Driven Development** cycle. **NO** implemen
 - WhatsApp is the primary CTA; approved secondary contacts are LinkedIn, Instagram, GitHub, X/Twitter, and email.
 - Service priority is Software Development, Paid Media, then Automation and Integrations.
 - The ForjaCorp identity is visual only and must remain discreet.
+- The ForjaCorp visual reference (palette, fonts, logos, elements) lives outside this repository. When building or reviewing `/bio` UI, use the `forjacorp-brand` skill if it is available, and do not copy brand material into this repo beyond the runtime files in `public/bio-assets/`.
 - Bio assets live under `/bio-assets`; never create `public/bio`, because that physical directory shadows the `/bio` SPA route in Nginx.
 - The top-left portfolio link uses the original ForjaCorp radial symbol; do not replace it with ambiguous initials.
 - Project showcase links, current-employer details, and pricing do not belong on this surface.

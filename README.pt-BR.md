@@ -214,6 +214,6 @@ docker run -p 8080:80 portfolio
 
 ## 📄 Licença
 
-Distribuído sob a [Licença MIT](LICENSE).
+Distribuído sob a [Licença MIT](LICENSE), exceto `public/bio-assets/` (logos e símbolos da ForjaCorp, foto do autor), que tem todos os direitos reservados; as fontes mantêm suas próprias licenças.
 
 Feito com ❤️ por **Vinícius Varjão** em 2026.
