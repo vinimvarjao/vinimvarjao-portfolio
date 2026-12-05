@@ -482,5 +482,94 @@
 				"caption": "A janela principal"
 			}
 		}
+	},
+	"blog": {
+		"back": "Voltar ao início",
+		"eyebrow": "Blog",
+		"published": "Publicado em",
+		"setup": "Instale em 7 passos",
+		"faq": "Perguntas e respostas",
+		"links": "Para ir além",
+		"repo": "Código no GitHub"
+	},
+	"post_issues": {
+		"seo": {
+			"title": "Issues do GitHub no Notion com n8n | Vinícius Varjão",
+			"description": "Fluxo n8n gratuito e open source que espelha suas issues do GitHub num database do Notion a cada 15 minutos, com upsert, coluna Minha e andamento só seu."
+		},
+		"title": "Como sincronizar issues do GitHub com o Notion usando n8n",
+		"answer": "Dá para espelhar suas issues do GitHub num database do Notion com um fluxo n8n gratuito e open source que roda a cada 15 minutos. Ele lê as issues dos seus repositórios e as atribuídas a você, cria ou atualiza uma linha do Notion por issue (a URL da issue é a chave) e nunca sobrescreve a sua coluna de andamento. Você precisa de uma instância do n8n (própria ou na nuvem), uma conta do Notion e um token do GitHub. A instalação tem sete passos e o código está no GitHub sob GPL-3.0.",
+		"date": "2026-12-05",
+		"steps": [
+			{
+				"name": "Crie o database no Notion",
+				"text": "Adicione as colunas listadas no doc de schema do repositório, com nomes e tipos exatos, e copie o ID do database pela URL. Crie a coluna Andamento (tipo Status) à mão na interface do Notion, porque a API não consegue criá-la."
+			},
+			{
+				"name": "Crie uma integração do Notion",
+				"text": "Crie uma integração interna em notion.so/profile/integrations, copie o segredo e conecte-a ao database."
+			},
+			{
+				"name": "Crie um token do GitHub",
+				"text": "Crie um token de acesso pessoal que leia as issues dos seus repositórios (fine-grained: Issues read e Metadata read)."
+			},
+			{
+				"name": "Importe o fluxo",
+				"text": "No n8n, importe o arquivo workflows/github-issues-to-notion.json do repositório."
+			},
+			{
+				"name": "Adicione as credenciais",
+				"text": "Crie uma credencial GitHub API e uma Notion API e escolha-as nos dois nós do GitHub e nos três nós do Notion."
+			},
+			{
+				"name": "Preencha o nó Config",
+				"text": "Defina github_login com o seu login do GitHub e notion_database_id com o ID do database."
+			},
+			{
+				"name": "Rode uma vez e ative",
+				"text": "Clique em Run now, confira se o database encheu e ative o fluxo."
+			}
+		],
+		"faq": [
+			{
+				"q": "Por que espelhar issues do GitHub no Notion?",
+				"a": "Para triar com os quadros, filtros e a coluna de andamento do Notion enquanto o GitHub segue como fonte da verdade. Você vê as issues de todos os repositórios num lugar só, sem abrir um por um."
+			},
+			{
+				"q": "Quais issues o fluxo sincroniza?",
+				"a": "Issues (não pull requests) dos repositórios que são seus, mais as atribuídas a você em qualquer repositório. Ele faz duas buscas no GitHub, user:<você> e assignee:<você>, e junta os resultados."
+			},
+			{
+				"q": "Como evita linhas duplicadas?",
+				"a": "Faz upsert pela coluna Link. A URL da issue identifica a linha: sem linha, cria; com linha, atualiza."
+			},
+			{
+				"q": "Quando atualiza uma linha?",
+				"a": "Só quando o updated_at da issue mudou ou o checkbox Minha deixou de bater. Issue sem mudança não gasta chamada ao Notion."
+			},
+			{
+				"q": "O que significa a coluna Minha?",
+				"a": "Fica marcada quando a issue é atribuída a você, ou quando está num repositório seu e não tem responsável. Filtre por ela para ter uma view só das suas issues."
+			},
+			{
+				"q": "O fluxo escreve no GitHub ou apaga algo?",
+				"a": "Não. A sincronização é de mão única, do GitHub para o Notion, e nunca apaga linhas. Issue fechada vira Concluída ou Não planejada. A coluna Andamento existe só no Notion e o fluxo nunca escreve nela."
+			},
+			{
+				"q": "Quais são os limites?",
+				"a": "A Search API do GitHub devolve no máximo 1000 resultados por consulta, então o que passar disso é cortado. Issues apagadas ou transferidas mantêm a linha antiga. As escritas no Notion rodam uma por vez, com 400 ms de intervalo, então a primeira sincronização grande demora."
+			},
+			{
+				"q": "Por que a paginação precisa de uma condição de parada explícita?",
+				"a": "O nó HTTP pega a URL da próxima página no header Link do GitHub e precisa de uma condição de parada explícita (paginationCompleteWhen em other, terminando quando o header não tem rel=\"next\"). Sem isso a paginação falhou depois de cinco respostas idênticas."
+			},
+			{
+				"q": "Dá para usar com colunas em outro idioma?",
+				"a": "As colunas estão em português porque foi assim que o fluxo foi construído e testado. Para renomear, mude as chaves no Code node Compare and build properties e o schema no Notion."
+			}
+		],
+		"links": {
+			"repo": "Código e README no GitHub"
+		}
 	}
 }

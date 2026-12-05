@@ -15,6 +15,8 @@
 - [Estudo de caso: Emberpick, português](https://vinimvarjao.forjacorp.com/pt/projects/emberpick): the same case study in Brazilian Portuguese.
 - [Case study: Canivety, English](https://vinimvarjao.forjacorp.com/en/projects/canivety): free, modular (GPL-3.0) utility toolbox for Linux in Python, GTK 4 and libadwaita. What it does, how it is built and its stated limits.
 - [Estudo de caso: Canivety, português](https://vinimvarjao.forjacorp.com/pt/projects/canivety): the same case study in Brazilian Portuguese.
+- [Blog post: sync GitHub issues to Notion with n8n, English](https://vinimvarjao.forjacorp.com/en/blog/github-issues-to-notion): free, open-source (GPL-3.0) n8n workflow that mirrors GitHub issues into a Notion database every 15 minutes. Direct answer, 7-step setup and FAQ.
+- [Post: issues do GitHub no Notion com n8n, português](https://vinimvarjao.forjacorp.com/pt/blog/github-issues-to-notion): the same post in Brazilian Portuguese.
 
 ## Profiles
 

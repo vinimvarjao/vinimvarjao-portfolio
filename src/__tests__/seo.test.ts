@@ -116,6 +116,8 @@ describe("crawler files", () => {
 			"/en/projects/emberpick",
 			"/pt/projects/canivety",
 			"/en/projects/canivety",
+			"/pt/blog/github-issues-to-notion",
+			"/en/blog/github-issues-to-notion",
 		]) {
 			expect(sitemap).toContain(`<loc>${SITE_URL}${path}</loc>`);
 		}
@@ -140,5 +142,6 @@ describe("crawler files", () => {
 		expect(llms).toContain(`${SITE_URL}/en`);
 		expect(llms).toContain("https://github.com/vinimvarjao");
 		expect(llms).toContain(`${SITE_URL}/en/projects/central-cria-6d`);
+		expect(llms).toContain(`${SITE_URL}/en/blog/github-issues-to-notion`);
 	});
 });

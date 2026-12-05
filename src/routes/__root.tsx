@@ -20,8 +20,11 @@ function RootLayout() {
 	const isBioPage = pathname === "/bio" || pathname.endsWith("/bio");
 	const isHome = /^\/(pt|en)\/?$/.test(pathname);
 	const lang = pathname.startsWith("/en") ? "en" : "pt";
-	// Pages under /:lang/projects/ sit outside the portfolio home.
-	const homePath = pathname.includes("/projects/") ? `/${lang}` : "";
+	// Pages under /:lang/projects/ and /:lang/blog/ sit outside the portfolio home.
+	const homePath =
+		pathname.includes("/projects/") || pathname.includes("/blog/")
+			? `/${lang}`
+			: "";
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isVisible, setIsVisible] = useState(false);
 	const [isDarkMode, setIsDarkMode] = useState(() => {

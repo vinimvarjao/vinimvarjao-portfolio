@@ -482,5 +482,94 @@
 				"caption": "The main window"
 			}
 		}
+	},
+	"blog": {
+		"back": "Back to home",
+		"eyebrow": "Blog",
+		"published": "Published",
+		"setup": "Set it up in 7 steps",
+		"faq": "Questions and answers",
+		"links": "Go further",
+		"repo": "Source on GitHub"
+	},
+	"post_issues": {
+		"seo": {
+			"title": "GitHub issues to Notion with n8n | Vinícius Varjão",
+			"description": "Free, open-source n8n workflow that mirrors your GitHub issues into a Notion database every 15 minutes, with upsert, a Mine column and your own progress column."
+		},
+		"title": "How to sync GitHub issues to Notion with n8n",
+		"answer": "You can mirror your GitHub issues into a Notion database with a free, open-source n8n workflow that runs every 15 minutes. It reads the issues of your repositories and the ones assigned to you, creates or updates one Notion row per issue (the issue URL is the key), and never overwrites your own progress column. You need an n8n instance (self-hosted or cloud), a Notion account and a GitHub token. Setup is seven steps and the code is on GitHub under GPL-3.0.",
+		"date": "2026-12-05",
+		"steps": [
+			{
+				"name": "Create the Notion database",
+				"text": "Add the columns listed in the schema doc of the repository, with the exact names and types, and copy the database ID from its URL. Add the Andamento column (type Status) by hand in the Notion interface; the API cannot create it."
+			},
+			{
+				"name": "Create a Notion integration",
+				"text": "Create an internal integration at notion.so/profile/integrations, copy its secret and connect it to the database."
+			},
+			{
+				"name": "Create a GitHub token",
+				"text": "Create a personal access token that can read the issues of your repositories (fine-grained: Issues read and Metadata read)."
+			},
+			{
+				"name": "Import the workflow",
+				"text": "In n8n, import workflows/github-issues-to-notion.json from the repository."
+			},
+			{
+				"name": "Add the credentials",
+				"text": "Create a GitHub API credential and a Notion API credential, then select them in the two GitHub nodes and the three Notion nodes."
+			},
+			{
+				"name": "Fill in the Config node",
+				"text": "Set github_login to your GitHub login and notion_database_id to the database ID."
+			},
+			{
+				"name": "Run it once, then activate",
+				"text": "Click Run now, check that the database filled up, and activate the workflow."
+			}
+		],
+		"faq": [
+			{
+				"q": "Why mirror GitHub issues into Notion?",
+				"a": "To triage them with Notion's boards, filters and a progress column while GitHub stays the source of truth. You see issues from every repository in one place instead of opening each one."
+			},
+			{
+				"q": "Which issues does the workflow sync?",
+				"a": "Issues (not pull requests) from repositories you own, plus issues assigned to you in any repository. It runs two GitHub searches, user:<you> and assignee:<you>, and merges the results."
+			},
+			{
+				"q": "How does it avoid duplicate rows?",
+				"a": "It does an upsert keyed by the Link column. The issue URL identifies the row: no row yet means create, a row already there means update."
+			},
+			{
+				"q": "When does it update a row?",
+				"a": "Only when the issue's updated_at changed or the Minha (Mine) checkbox no longer matches. Unchanged issues cost no Notion call."
+			},
+			{
+				"q": "What does the Mine column mean?",
+				"a": "It is checked when the issue is assigned to you, or when it lives in a repository you own and has no assignee. Filter on it to get a view of your own issues."
+			},
+			{
+				"q": "Does it write to GitHub or delete anything?",
+				"a": "No. The sync is one-way, from GitHub to Notion, and it never deletes rows. Closed issues become Concluída or Não planejada. The Andamento column exists only in Notion and the workflow never writes it."
+			},
+			{
+				"q": "What are the limits?",
+				"a": "GitHub's Search API returns at most 1000 results per query, so anything beyond that is cut. Deleted or transferred issues keep their old row. Notion writes run one at a time, 400 ms apart, so a big first sync is slow."
+			},
+			{
+				"q": "Why does pagination need an explicit stop condition?",
+				"a": "The HTTP node takes the next-page URL from GitHub's Link header, and needs an explicit stop condition (paginationCompleteWhen set to other, ending when the header has no rel=\"next\"). Without it the pagination failed after five identical responses."
+			},
+			{
+				"q": "Can I use it with another column language?",
+				"a": "The columns are in Portuguese because that is how it was built and tested. To rename them, change the keys in the Compare and build properties Code node and the schema in Notion."
+			}
+		],
+		"links": {
+			"repo": "Source and README on GitHub"
+		}
 	}
 }

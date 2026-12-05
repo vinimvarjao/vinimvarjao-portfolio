@@ -16,6 +16,7 @@ import { Route as LangBioRouteImport } from './routes/$lang.bio'
 import { Route as LangProjectsEmberpickRouteImport } from './routes/$lang.projects.emberpick'
 import { Route as LangProjectsCentralCria6dRouteImport } from './routes/$lang.projects.central-cria-6d'
 import { Route as LangProjectsCanivetyRouteImport } from './routes/$lang.projects.canivety'
+import { Route as LangBlogGithubIssuesToNotionRouteImport } from './routes/$lang.blog.github-issues-to-notion'
 
 const BioRoute = BioRouteImport.update({
   id: '/bio',
@@ -53,12 +54,19 @@ const LangProjectsCanivetyRoute = LangProjectsCanivetyRouteImport.update({
   path: '/projects/canivety',
   getParentRoute: () => LangRoute,
 } as any)
+const LangBlogGithubIssuesToNotionRoute =
+  LangBlogGithubIssuesToNotionRouteImport.update({
+    id: '/blog/github-issues-to-notion',
+    path: '/blog/github-issues-to-notion',
+    getParentRoute: () => LangRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/blog/github-issues-to-notion': typeof LangBlogGithubIssuesToNotionRoute
   '/$lang/projects/canivety': typeof LangProjectsCanivetyRoute
   '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
   '/$lang/projects/emberpick': typeof LangProjectsEmberpickRoute
@@ -68,6 +76,7 @@ export interface FileRoutesByTo {
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/blog/github-issues-to-notion': typeof LangBlogGithubIssuesToNotionRoute
   '/$lang/projects/canivety': typeof LangProjectsCanivetyRoute
   '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
   '/$lang/projects/emberpick': typeof LangProjectsEmberpickRoute
@@ -78,6 +87,7 @@ export interface FileRoutesById {
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/blog/github-issues-to-notion': typeof LangBlogGithubIssuesToNotionRoute
   '/$lang/projects/canivety': typeof LangProjectsCanivetyRoute
   '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
   '/$lang/projects/emberpick': typeof LangProjectsEmberpickRoute
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/bio'
     | '/$lang/bio'
+    | '/$lang/blog/github-issues-to-notion'
     | '/$lang/projects/canivety'
     | '/$lang/projects/central-cria-6d'
     | '/$lang/projects/emberpick'
@@ -98,6 +109,7 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/bio'
     | '/$lang/bio'
+    | '/$lang/blog/github-issues-to-notion'
     | '/$lang/projects/canivety'
     | '/$lang/projects/central-cria-6d'
     | '/$lang/projects/emberpick'
@@ -107,6 +119,7 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/bio'
     | '/$lang/bio'
+    | '/$lang/blog/github-issues-to-notion'
     | '/$lang/projects/canivety'
     | '/$lang/projects/central-cria-6d'
     | '/$lang/projects/emberpick'
@@ -169,11 +182,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangProjectsCanivetyRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/blog/github-issues-to-notion': {
+      id: '/$lang/blog/github-issues-to-notion'
+      path: '/blog/github-issues-to-notion'
+      fullPath: '/$lang/blog/github-issues-to-notion'
+      preLoaderRoute: typeof LangBlogGithubIssuesToNotionRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
 interface LangRouteChildren {
   LangBioRoute: typeof LangBioRoute
+  LangBlogGithubIssuesToNotionRoute: typeof LangBlogGithubIssuesToNotionRoute
   LangProjectsCanivetyRoute: typeof LangProjectsCanivetyRoute
   LangProjectsCentralCria6dRoute: typeof LangProjectsCentralCria6dRoute
   LangProjectsEmberpickRoute: typeof LangProjectsEmberpickRoute
@@ -181,6 +202,7 @@ interface LangRouteChildren {
 
 const LangRouteChildren: LangRouteChildren = {
   LangBioRoute: LangBioRoute,
+  LangBlogGithubIssuesToNotionRoute: LangBlogGithubIssuesToNotionRoute,
   LangProjectsCanivetyRoute: LangProjectsCanivetyRoute,
   LangProjectsCentralCria6dRoute: LangProjectsCentralCria6dRoute,
   LangProjectsEmberpickRoute: LangProjectsEmberpickRoute,

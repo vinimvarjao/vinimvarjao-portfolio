@@ -48,6 +48,31 @@ describe("renderPage", () => {
 		}
 	});
 
+	it("gives the blog post Article, HowTo and FAQ data plus the answer in <noscript>", () => {
+		for (const lang of LANGS) {
+			const html = renderPage(template, lang, "issuesNotion");
+			const json = html.match(
+				/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
+			)?.[1];
+			const graph = JSON.parse(json ?? "{}")["@graph"] as Array<
+				Record<string, unknown>
+			>;
+			const type = (name: string) => graph.find((n) => n["@type"] === name);
+			expect(type("Article")).toMatchObject({
+				datePublished: "2026-12-05",
+				inLanguage: lang === "pt" ? "pt-BR" : "en",
+			});
+			expect(type("HowTo")?.step).toHaveLength(7);
+			expect((type("FAQPage")?.mainEntity as unknown[]).length).toBeGreaterThan(
+				4,
+			);
+			expect(html).toContain("github.com/vinimvarjao/github-issues-to-notion");
+			expect(html).toMatch(
+				/<noscript>[\s\S]*<h1>[\s\S]*<h3>[\s\S]*<\/noscript>/,
+			);
+		}
+	});
+
 	it("marks the 404 shell noindex", () => {
 		expect(renderNotFound(template)).toContain('content="noindex"');
 	});

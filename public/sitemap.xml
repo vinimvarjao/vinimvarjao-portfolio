@@ -50,4 +50,14 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/projects/canivety"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/projects/canivety"/>
   </url>
+  <url>
+    <loc>https://vinimvarjao.forjacorp.com/pt/blog/github-issues-to-notion</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/blog/github-issues-to-notion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/blog/github-issues-to-notion"/>
+  </url>
+  <url>
+    <loc>https://vinimvarjao.forjacorp.com/en/blog/github-issues-to-notion</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/blog/github-issues-to-notion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/blog/github-issues-to-notion"/>
+  </url>
 </urlset>

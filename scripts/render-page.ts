@@ -156,18 +156,33 @@ ${pairs(lang, `${project}.limit_items`, [...cfg.limits])}
 ${list([link(cfg.site, t(lang, "oss_case.links.site")), link(cfg.github, t(lang, "oss_case.links.github"))])}`;
 };
 
+const post = (lang: Lang) => {
+	const copy = locales[lang].post_issues;
+	return `<h1>${esc(copy.title)}</h1>
+<p>${esc(copy.answer)}</p>
+<h2>${esc(t(lang, "blog.setup"))}</h2>
+<ol>${copy.steps.map((s) => `<li><strong>${esc(s.name)}</strong>: ${esc(s.text)}</li>`).join("")}</ol>
+<h2>${esc(t(lang, "blog.faq"))}</h2>
+${copy.faq.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
+${list([link(POST_REPO, t(lang, "blog.repo"))])}`;
+};
+
 const bodies = {
 	home,
 	bio,
 	central,
 	emberpick: oss("emberpick"),
 	canivety: oss("canivety"),
+	issuesNotion: post,
 };
 
+const POST_REPO = "https://github.com/vinimvarjao/github-issues-to-notion";
+
 const CASE_IMAGES: Partial<Record<Page, string>> = {
-	central: "central-hub.webp",
-	emberpick: "emberpick-home.webp",
-	canivety: "canivety-window-en.webp",
+	central: "case-assets/central-hub.webp",
+	emberpick: "case-assets/emberpick-home.webp",
+	canivety: "case-assets/canivety-window-en.webp",
+	issuesNotion: "og-card.png",
 };
 
 /** Replaces a tag of the template; fails the build when the template no longer has it. */
@@ -199,7 +214,7 @@ const structuredData = (lang: Lang, page: Page, html: string) => {
 				description,
 				inLanguage: LOCALES[lang].html,
 				url,
-				image: `${SITE_URL}/case-assets/${caseImage}`,
+				image: `${SITE_URL}/${caseImage}`,
 				author: { "@id": `${SITE_URL}/#person` },
 				isPartOf: { "@id": `${SITE_URL}/#website` },
 			},
@@ -214,6 +229,38 @@ const structuredData = (lang: Lang, page: Page, html: string) => {
 					},
 					{ "@type": "ListItem", position: 2, name: title, item: url },
 				],
+			},
+		);
+	}
+	if (page === "issuesNotion") {
+		const copy = locales[lang].post_issues;
+		const article = data["@graph"].find((n) => n["@type"] === "Article");
+		Object.assign(article ?? {}, {
+			datePublished: copy.date,
+			dateModified: copy.date,
+		});
+		data["@graph"].push(
+			{
+				"@type": "HowTo",
+				"@id": `${url}#howto`,
+				name: copy.title,
+				inLanguage: LOCALES[lang].html,
+				step: copy.steps.map((s, i) => ({
+					"@type": "HowToStep",
+					position: i + 1,
+					name: s.name,
+					text: s.text,
+				})),
+			},
+			{
+				"@type": "FAQPage",
+				"@id": `${url}#faq`,
+				inLanguage: LOCALES[lang].html,
+				mainEntity: copy.faq.map((f) => ({
+					"@type": "Question",
+					name: f.q,
+					acceptedAnswer: { "@type": "Answer", text: f.a },
+				})),
 			},
 		);
 	}

@@ -10,7 +10,13 @@ export const canonicalUrl = (pathname: string) =>
 	`${SITE_URL}${pathname.replace(/\/+$/, "") || "/"}`;
 
 export type Lang = "pt" | "en";
-export type Page = "home" | "bio" | "central" | "emberpick" | "canivety";
+export type Page =
+	| "home"
+	| "bio"
+	| "central"
+	| "emberpick"
+	| "canivety"
+	| "issuesNotion";
 
 export const LOCALES = {
 	pt: { html: "pt-BR", og: "pt_BR" },
@@ -23,6 +29,7 @@ export const PAGE_PATHS = {
 	central: "/projects/central-cria-6d",
 	emberpick: "/projects/emberpick",
 	canivety: "/projects/canivety",
+	issuesNotion: "/blog/github-issues-to-notion",
 } as const satisfies Record<Page, string>;
 
 /** Title, description and path of one page in one language. The browser (head.ts) and the build (scripts/render-page.ts) both read it. */
@@ -37,6 +44,7 @@ export const pageMeta = (lang: Lang, page: Page) => {
 		central: copy.central.seo,
 		emberpick: copy.emberpick.seo,
 		canivety: copy.canivety.seo,
+		issuesNotion: copy.post_issues.seo,
 	}[page];
 	return { title, description, path: `/${lang}${PAGE_PATHS[page]}` };
 };
