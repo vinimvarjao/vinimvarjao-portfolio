@@ -321,5 +321,166 @@
 			"emberpick": "Launcher gratuito para Fire TV, sem anúncios, com recomendações e debloat. Sem root, tudo reversível.",
 			"canivety": "Caixa de ferramentas modular para Linux (GTK4): webcam do celular, Bluetooth, DNS, energia e backup."
 		}
+	},
+	"oss_case": {
+		"back": "Voltar aos projetos",
+		"eyebrow": "Projeto open source",
+		"facts_label": "Resumo do projeto",
+		"labels": {
+			"role": "Meu papel",
+			"license": "Licença",
+			"status": "Situação",
+			"repo": "Código",
+			"stack": "Stack"
+		},
+		"what": "O que faz",
+		"how": "Como é feito",
+		"limits": "Limites, ditos às claras",
+		"shots": "Telas",
+		"links": {
+			"title": "Para ir além",
+			"site": "Site do projeto",
+			"compare": "Comparação honesta com alternativas",
+			"github": "Código no GitHub",
+			"releases": "Última versão"
+		},
+		"role": "Autor e mantenedor",
+		"repo": "Público no GitHub"
+	},
+	"emberpick": {
+		"seo": {
+			"title": "Emberpick: caso do launcher para Fire TV | Vinícius Varjão",
+			"description": "Estudo de caso do Emberpick, tela inicial gratuita, open source e sem anúncios para Fire TV, com recomendações e debloat reversível. Java, sem root."
+		},
+		"title": "Emberpick",
+		"lead": "Uma tela inicial gratuita para Fire TV: seus apps e entradas sem linhas de anúncio nem trailers automáticos, recomendações que ficam na TV e um debloater que desfaz tudo o que faz.",
+		"facts": {
+			"license": "GPL-3.0-or-later",
+			"status": "Versões públicas (última: 0.1.1)",
+			"stack": "Java, ferramentas de linha de comando do Android SDK (sem Gradle)"
+		},
+		"what_items": {
+			"home": {
+				"title": "Uma tela inicial só sua",
+				"body": "Mostra suas entradas HDMI e seus apps, e mais nada. Assume o botão Home, que o Fire OS normalmente prende ao launcher da Amazon; a configuração usa ADB, de um computador ou da própria TV."
+			},
+			"recs": {
+				"title": "Recomendações com motivo",
+				"body": "Avalie um título e o Emberpick sugere outros, cada um com o motivo da escolha. Avaliações, listas e buscas ficam no aparelho; não há conta nem analytics."
+			},
+			"where": {
+				"title": "Onde assistir",
+				"body": "Busque um título para ver qual dos seus apps instalados o tem, e o que mais o oferece. Catálogo, arte e disponibilidade vêm do Cinemeta, do Metahub e de uma API não oficial do JustWatch."
+			},
+			"debloat": {
+				"title": "Debloat reversível e saúde da TV",
+				"body": "Desativa pacotes da Amazon já avaliados em vez de desinstalar, cada um com uma descrição simples, e checa velocidade de animação, anúncios personalizados e memória livre. Tudo o que desliga pode ser religado."
+			}
+		},
+		"how_items": {
+			"noroot": {
+				"title": "Sem root, de propósito",
+				"body": "A configuração dá ao app algumas permissões por ADB e registra um serviço de acessibilidade que só descobre qual app veio para a frente; ele não lê a tela nem as teclas."
+			},
+			"nogradle": {
+				"title": "Cadeia de build simples",
+				"body": "O APK sai de aapt2, javac, d8 e apksigner, sem Gradle. O repositório tem um script em Bash e outro em PowerShell, e um teste confere se os dois geram o mesmo APK."
+			},
+			"replay": {
+				"title": "Ranking que dá para repetir",
+				"body": "O ranking de recomendações tem um teste de replay, então uma mudança nele pode ser conferida repetindo o teste."
+			}
+		},
+		"limit_items": {
+			"devices": {
+				"title": "Nem todo aparelho foi verificado",
+				"body": "Fire OS 5 ou superior é suportado, mas só alguns aparelhos foram testados; o resto deve funcionar. A lista fica no README."
+			},
+			"os6": {
+				"title": "Fire OS 6 exige um passo extra",
+				"body": "O Fire OS 6 recusa o serviço de acessibilidade, então falta mais um comando ADB."
+			},
+			"net": {
+				"title": "Ele fala com serviços externos",
+				"body": "Os dados locais ficam locais, mas pedidos de catálogo, arte e disponibilidade vão para os serviços listados no SECURITY.md."
+			}
+		},
+		"shots_note": "Telas do repositório do projeto.",
+		"shots": {
+			"home": {
+				"alt": "A tela inicial do Emberpick numa Fire TV",
+				"caption": "Tela inicial"
+			},
+			"health": {
+				"alt": "O painel de saúde da TV do Emberpick",
+				"caption": "Checagem de saúde da TV"
+			}
+		}
+	},
+	"canivety": {
+		"seo": {
+			"title": "Canivety: caso de ferramentas Linux | Vinícius Varjão",
+			"description": "Estudo de caso do Canivety, caixa de ferramentas modular em GTK 4 e libadwaita para Linux: webcam do celular, Bluetooth, DNS, energia e backup. Python, GPL-3.0."
+		},
+		"title": "Canivety",
+		"lead": "Pequenos utilitários para Linux numa só janela GTK 4 e libadwaita. Todo módulo começa desligado, sem conta e sem serviço em segundo plano.",
+		"facts": {
+			"license": "GPL-3.0",
+			"status": "Versões públicas (última: 0.4.0)",
+			"stack": "Python 3, GTK 4, libadwaita, PyGObject"
+		},
+		"what_items": {
+			"webcam": {
+				"title": "Celular como webcam USB",
+				"body": "Usa um celular Android como webcam no OBS sem Wi-Fi. Precisa de adb e do app IP Webcam; um módulo experimental a expõe como dispositivo comum via v4l2loopback e ffmpeg."
+			},
+			"bluetooth": {
+				"title": "Apelidos de Bluetooth",
+				"body": "Dá apelidos locais a dispositivos pareados e conecta ou desconecta."
+			},
+			"system": {
+				"title": "DNS, energia e volume",
+				"body": "Módulos avançados mudam o DNS de redes salvas pelo NetworkManager, ajustam tampa, tela e suspensão no KDE ou GNOME, e liberam volume até 150% com PipeWire."
+			},
+			"backup": {
+				"title": "Backup de configurações",
+				"body": "Exporta as configurações do KDE Plasma ou do GNOME para restaurar depois."
+			}
+		},
+		"how_items": {
+			"modules": {
+				"title": "Módulos são arquivos Python",
+				"body": "Cada ferramenta é um arquivo independente em modulos/ que declara o que precisa; criar uma nova é escrever um arquivo, e o README tem um guia."
+			},
+			"off": {
+				"title": "Desligado por padrão",
+				"body": "Os módulos começam desativados e só os ativos aparecem na barra lateral. Ferramentas avançadas e experimentais vêm rotuladas."
+			},
+			"selftest": {
+				"title": "Autoteste embutido",
+				"body": "Rodar o app com --teste executa um autoteste de cada módulo. Não precisa de root: o install.sh instala só para o usuário, em ~/.local."
+			}
+		},
+		"limit_items": {
+			"tested": {
+				"title": "Um ambiente testado",
+				"body": "Testado no Nobara Linux 44 com KDE Plasma e Wayland. Outras distribuições com GTK 4.12+ e libadwaita 1.4+ podem funcionar, mas não foram testadas; o comportamento com o leitor de tela Orca não foi verificado."
+			},
+			"flatpak": {
+				"title": "Flatpak é experimental",
+				"body": "Fora do Flathub, sem atualização automática, e alguns módulos rodam programas do host via flatpak-spawn, o que na prática tira o isolamento do sandbox."
+			},
+			"webcam": {
+				"title": "Limites da webcam",
+				"body": "Um celular por vez, e o IP Webcam gratuito mostra um anúncio a cada início do servidor."
+			}
+		},
+		"shots_note": "A janela em inglês ainda mostra alguns textos em português que vêm do próprio app.",
+		"shots": {
+			"window": {
+				"alt": "A janela do Canivety com a barra lateral de módulos",
+				"caption": "A janela principal"
+			}
+		}
 	}
 }

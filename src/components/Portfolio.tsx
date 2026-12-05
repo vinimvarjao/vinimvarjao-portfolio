@@ -32,6 +32,7 @@ const projects = [
 const openSource = [
 	{
 		key: "emberpick",
+		to: "/$lang/projects/emberpick",
 		name: "Emberpick",
 		url: "https://emberpick.forjacorp.com",
 		compare: { en: "/compare/", pt: "/pt-br/comparar/" },
@@ -39,6 +40,7 @@ const openSource = [
 	},
 	{
 		key: "canivety",
+		to: "/$lang/projects/canivety",
 		name: "Canivety",
 		url: "https://canivety.forjacorp.com",
 		compare: { en: "/compare/", pt: "/pt-br/comparar/" },
@@ -275,21 +277,32 @@ export const Portfolio = () => {
 										</span>
 									</a>
 									<p>{t(`opensource.items.${item.key}`)}</p>
-									<a
-										href={`${item.url}${item.compare[lang]}`}
-										className="oss-compare"
-										aria-describedby={`oss-${item.key}`}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										{t("opensource.compare")}
-									</a>
+
 									<div className="card-footer">
 										{item.tags.map((tag) => (
 											<span key={tag} className="tag">
 												{tag}
 											</span>
 										))}
+									</div>
+									<div className="oss-links">
+										<Link
+											to={item.to}
+											params={{ lang }}
+											className="oss-compare"
+											aria-describedby={`oss-${item.key}`}
+										>
+											{t("work.view_case")}
+										</Link>
+										<a
+											href={`${item.url}${item.compare[lang]}`}
+											className="oss-compare"
+											aria-describedby={`oss-${item.key}`}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											{t("opensource.compare")}
+										</a>
 									</div>
 								</li>
 							))}

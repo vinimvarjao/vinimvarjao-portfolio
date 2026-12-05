@@ -112,6 +112,10 @@ describe("crawler files", () => {
 			"/en/bio",
 			"/pt/projects/central-cria-6d",
 			"/en/projects/central-cria-6d",
+			"/pt/projects/emberpick",
+			"/en/projects/emberpick",
+			"/pt/projects/canivety",
+			"/en/projects/canivety",
 		]) {
 			expect(sitemap).toContain(`<loc>${SITE_URL}${path}</loc>`);
 		}

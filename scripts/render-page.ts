@@ -120,7 +120,55 @@ ${pairs(lang, "central.eng.items", ["tests", "envs", "docs", "security"])}
 ${contacts()}`;
 };
 
-const bodies = { home, bio, central };
+const OSS_KEYS = {
+	emberpick: {
+		what: ["home", "recs", "where", "debloat"],
+		how: ["noroot", "nogradle", "replay"],
+		limits: ["devices", "os6", "net"],
+		site: "https://emberpick.forjacorp.com",
+		github: "https://github.com/pwdbymoral/emberpick",
+	},
+	canivety: {
+		what: ["webcam", "bluetooth", "system", "backup"],
+		how: ["modules", "off", "selftest"],
+		limits: ["tested", "flatpak", "webcam"],
+		site: "https://canivety.forjacorp.com",
+		github: "https://github.com/pwdbymoral/canivety",
+	},
+} as const;
+
+const oss = (project: keyof typeof OSS_KEYS) => (lang: Lang) => {
+	const cfg = OSS_KEYS[project];
+	const facts = ["license", "status", "stack"].map(
+		(key) =>
+			`<strong>${esc(t(lang, `oss_case.labels.${key}`))}</strong>: ${esc(t(lang, `${project}.facts.${key}`))}`,
+	);
+	return `<h1>${esc(t(lang, `${project}.title`))}</h1>
+<p>${esc(t(lang, `${project}.lead`))}</p>
+${list(facts)}
+<h2>${esc(t(lang, "oss_case.what"))}</h2>
+${pairs(lang, `${project}.what_items`, [...cfg.what])}
+<h2>${esc(t(lang, "oss_case.how"))}</h2>
+${pairs(lang, `${project}.how_items`, [...cfg.how])}
+<h2>${esc(t(lang, "oss_case.limits"))}</h2>
+${pairs(lang, `${project}.limit_items`, [...cfg.limits])}
+<h2>${esc(t(lang, "oss_case.links.title"))}</h2>
+${list([link(cfg.site, t(lang, "oss_case.links.site")), link(cfg.github, t(lang, "oss_case.links.github"))])}`;
+};
+
+const bodies = {
+	home,
+	bio,
+	central,
+	emberpick: oss("emberpick"),
+	canivety: oss("canivety"),
+};
+
+const CASE_IMAGES: Partial<Record<Page, string>> = {
+	central: "central-hub.webp",
+	emberpick: "emberpick-home.webp",
+	canivety: "canivety-window-en.webp",
+};
 
 /** Replaces a tag of the template; fails the build when the template no longer has it. */
 const swap = (html: string, pattern: RegExp, next: string) => {
@@ -141,7 +189,8 @@ const structuredData = (lang: Lang, page: Page, html: string) => {
 	const person = data["@graph"].find((node) => node["@type"] === "Person");
 	if (person) person.description = pageMeta(lang, "home").description;
 
-	if (page === "central") {
+	const caseImage = CASE_IMAGES[page];
+	if (caseImage) {
 		data["@graph"].push(
 			{
 				"@type": "Article",
@@ -150,7 +199,7 @@ const structuredData = (lang: Lang, page: Page, html: string) => {
 				description,
 				inLanguage: LOCALES[lang].html,
 				url,
-				image: `${SITE_URL}/case-assets/central-hub.webp`,
+				image: `${SITE_URL}/case-assets/${caseImage}`,
 				author: { "@id": `${SITE_URL}/#person` },
 				isPartOf: { "@id": `${SITE_URL}/#website` },
 			},

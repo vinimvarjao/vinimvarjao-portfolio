@@ -382,11 +382,17 @@ h3 {
 
 .oss-compare {
 	display: inline-block;
-	margin-top: 0.4rem;
 	font-size: 0.9rem;
 	text-decoration: underline;
 	text-underline-offset: 3px;
 	color: inherit;
+}
+
+.oss-links {
+	grid-column: 2 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
 }
 
 .oss-name {
@@ -399,6 +405,10 @@ h3 {
 @media (max-width: 768px) {
 	.oss-list li {
 		grid-template-columns: 1fr;
+	}
+
+	.oss-links {
+		grid-column: 1;
 	}
 }
 
@@ -2321,6 +2331,12 @@ body:has(.home-page) {
 
 .case {
 	padding: 3rem 0 6rem;
+}
+
+.case-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
 }
 
 .case-back {

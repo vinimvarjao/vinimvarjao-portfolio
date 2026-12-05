@@ -13,7 +13,9 @@ import { Route as BioRouteImport } from './routes/bio'
 import { Route as LangRouteImport } from './routes/$lang'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangBioRouteImport } from './routes/$lang.bio'
+import { Route as LangProjectsEmberpickRouteImport } from './routes/$lang.projects.emberpick'
 import { Route as LangProjectsCentralCria6dRouteImport } from './routes/$lang.projects.central-cria-6d'
+import { Route as LangProjectsCanivetyRouteImport } from './routes/$lang.projects.canivety'
 
 const BioRoute = BioRouteImport.update({
   id: '/bio',
@@ -35,26 +37,40 @@ const LangBioRoute = LangBioRouteImport.update({
   path: '/bio',
   getParentRoute: () => LangRoute,
 } as any)
+const LangProjectsEmberpickRoute = LangProjectsEmberpickRouteImport.update({
+  id: '/projects/emberpick',
+  path: '/projects/emberpick',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangProjectsCentralCria6dRoute =
   LangProjectsCentralCria6dRouteImport.update({
     id: '/projects/central-cria-6d',
     path: '/projects/central-cria-6d',
     getParentRoute: () => LangRoute,
   } as any)
+const LangProjectsCanivetyRoute = LangProjectsCanivetyRouteImport.update({
+  id: '/projects/canivety',
+  path: '/projects/canivety',
+  getParentRoute: () => LangRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/projects/canivety': typeof LangProjectsCanivetyRoute
   '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
+  '/$lang/projects/emberpick': typeof LangProjectsEmberpickRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/projects/canivety': typeof LangProjectsCanivetyRoute
   '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
+  '/$lang/projects/emberpick': typeof LangProjectsEmberpickRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,7 +78,9 @@ export interface FileRoutesById {
   '/$lang': typeof LangRouteWithChildren
   '/bio': typeof BioRoute
   '/$lang/bio': typeof LangBioRoute
+  '/$lang/projects/canivety': typeof LangProjectsCanivetyRoute
   '/$lang/projects/central-cria-6d': typeof LangProjectsCentralCria6dRoute
+  '/$lang/projects/emberpick': typeof LangProjectsEmberpickRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -71,16 +89,27 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/bio'
     | '/$lang/bio'
+    | '/$lang/projects/canivety'
     | '/$lang/projects/central-cria-6d'
+    | '/$lang/projects/emberpick'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$lang' | '/bio' | '/$lang/bio' | '/$lang/projects/central-cria-6d'
+  to:
+    | '/'
+    | '/$lang'
+    | '/bio'
+    | '/$lang/bio'
+    | '/$lang/projects/canivety'
+    | '/$lang/projects/central-cria-6d'
+    | '/$lang/projects/emberpick'
   id:
     | '__root__'
     | '/'
     | '/$lang'
     | '/bio'
     | '/$lang/bio'
+    | '/$lang/projects/canivety'
     | '/$lang/projects/central-cria-6d'
+    | '/$lang/projects/emberpick'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +148,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangBioRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/projects/emberpick': {
+      id: '/$lang/projects/emberpick'
+      path: '/projects/emberpick'
+      fullPath: '/$lang/projects/emberpick'
+      preLoaderRoute: typeof LangProjectsEmberpickRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/projects/central-cria-6d': {
       id: '/$lang/projects/central-cria-6d'
       path: '/projects/central-cria-6d'
@@ -126,17 +162,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangProjectsCentralCria6dRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/projects/canivety': {
+      id: '/$lang/projects/canivety'
+      path: '/projects/canivety'
+      fullPath: '/$lang/projects/canivety'
+      preLoaderRoute: typeof LangProjectsCanivetyRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
 interface LangRouteChildren {
   LangBioRoute: typeof LangBioRoute
+  LangProjectsCanivetyRoute: typeof LangProjectsCanivetyRoute
   LangProjectsCentralCria6dRoute: typeof LangProjectsCentralCria6dRoute
+  LangProjectsEmberpickRoute: typeof LangProjectsEmberpickRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
   LangBioRoute: LangBioRoute,
+  LangProjectsCanivetyRoute: LangProjectsCanivetyRoute,
   LangProjectsCentralCria6dRoute: LangProjectsCentralCria6dRoute,
+  LangProjectsEmberpickRoute: LangProjectsEmberpickRoute,
 }
 
 const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)

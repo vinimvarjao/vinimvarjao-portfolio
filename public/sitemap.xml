@@ -30,4 +30,24 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/projects/central-cria-6d"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/projects/central-cria-6d"/>
   </url>
+  <url>
+    <loc>https://vinimvarjao.forjacorp.com/pt/projects/emberpick</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/projects/emberpick"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/projects/emberpick"/>
+  </url>
+  <url>
+    <loc>https://vinimvarjao.forjacorp.com/en/projects/emberpick</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/projects/emberpick"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/projects/emberpick"/>
+  </url>
+  <url>
+    <loc>https://vinimvarjao.forjacorp.com/pt/projects/canivety</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/projects/canivety"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/projects/canivety"/>
+  </url>
+  <url>
+    <loc>https://vinimvarjao.forjacorp.com/en/projects/canivety</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://vinimvarjao.forjacorp.com/pt/projects/canivety"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vinimvarjao.forjacorp.com/en/projects/canivety"/>
+  </url>
 </urlset>
